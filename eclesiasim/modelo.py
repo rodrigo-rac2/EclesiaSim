@@ -56,7 +56,7 @@ class EclesiaSimModel(Model):
         self.G.add_nodes_from(range(self.num_agentes))
 
         if self.topologia_rede == "pequeno-mundo":
-            self.G = nx.watts_strogatz_graph(n=self.num_agentes, k=4, p=probabilidade_p)
+            self.G = nx.watts_strogatz_graph(n=self.num_agentes, k=4, p=probabilidade_p, seed=self.random)
         elif self.topologia_rede == "estrela":
             self.G = nx.star_graph(self.num_agentes - 1)
         else:

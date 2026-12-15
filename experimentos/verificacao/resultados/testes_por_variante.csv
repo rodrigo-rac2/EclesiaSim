@@ -1,0 +1,12 @@
+,O,P,S,PS,PSA
+T1_conservacao_da_populacao,passou,passou,passou,passou,passou
+T2_uma_varredura_por_chamada_de_step,FALHOU,passou,FALHOU,passou,passou
+T3_contador_de_passos_igual_ao_numero_de_chamadas,FALHOU,passou,FALHOU,passou,passou
+T4_semente_do_modelo_repete_a_execucao,FALHOU,FALHOU,passou,passou,passou
+T5_nenhuma_transicao_proibida,passou,passou,passou,passou,passou
+T6_degenerado_beta_zero_sem_conversao,passou,passou,passou,passou,passou
+T7_extremo_p_saida_zero_sem_inativos,passou,passou,passou,passou,passou
+T8_extremo_sem_entusiastas_iniciais_nada_muda,passou,passou,passou,passou,passou
+T9_entusiasmo_inicial_dura_tau_chamadas,FALHOU,passou,FALHOU,passou,passou
+T10_rede_estrela_executa_e_conserva,passou,passou,passou,passou,passou
+aprovados,6 de 10,9 de 10,7 de 10,10 de 10,10 de 10

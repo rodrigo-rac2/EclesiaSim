@@ -33,3 +33,20 @@ Para executar uma bateria de testes e calibração, rode o comando:
 
 ---
     python calibracao.py
+
+## Testes de verificação
+
+Os dez testes de verificação estão em `tests/`.
+
+```bash
+pip install pytest
+python -m pytest tests
+```
+
+## Experimentos
+
+Os programas, as correções e os dados das simulações estão em [`experimentos/`](experimentos/README.md). A versão original do código, anterior às correções, está na marca `versao-original`.
+
+## Licença
+
+Código e dados sob a licença MIT. Ver [`LICENSE`](LICENSE).

@@ -1,5 +1,4 @@
 from mesa import Model
-from mesa.experimental.devs.simulator import ABMSimulator
 import networkx as nx
 from mesa.datacollection import DataCollector
 from agentes import FielAgent
@@ -25,7 +24,6 @@ class EclesiaSimModel(Model):
 
         super().__init__(seed=seed)
         self.num_agentes = num_agentes
-        self.schedule = ABMSimulator()
         self.running = True
         self.topologia_rede = topologia_rede
         self.fiel_agents = []
@@ -63,9 +61,7 @@ class EclesiaSimModel(Model):
             self.G = nx.star_graph(self.num_agentes - 1)
         else:
             raise ValueError("Topologia de rede não reconhecida.")
-        self.schedule.setup(self)
 
     def step(self):
         for agent in self.fiel_agents:
             agent.step()
-        self.schedule.run_next_event()

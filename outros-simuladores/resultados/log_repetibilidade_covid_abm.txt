@@ -12,7 +12,7 @@
       "amplitude_media_do_pico": 15.4,
       "amplitude_maxima_do_pico": 23.0,
       "pico_medio": 980.16,
-      "parcela_da_variancia_dentro_da_seed": 1.0214447760940473
+      "parcela_da_variancia_dentro_da_seed": 0.9223748814227187
     },
     {
       "condicao": "B: seed fixa, globais iguais",
@@ -36,7 +36,7 @@
       "amplitude_media_do_pico": 12.4,
       "amplitude_maxima_do_pico": 21.0,
       "pico_medio": 979.53,
-      "parcela_da_variancia_dentro_da_seed": 0.6687250321438232
+      "parcela_da_variancia_dentro_da_seed": 0.6038654136415808
     }
   ],
   "series_distintas_entre_30_seeds": 30

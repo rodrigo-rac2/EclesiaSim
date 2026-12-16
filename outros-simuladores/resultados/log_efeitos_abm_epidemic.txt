@@ -7,15 +7,17 @@
     "max": 100.0
   },
   "pico_de_infectados": {
-    "media": 99.9,
-    "dp": 0.3051285766293647,
+    "media": 99.93333333333334,
+    "dp": 0.2537081317024625,
     "min": 99.0,
     "max": 100.0
   },
   "passo_em_que_os_suscetiveis_chegam_a_zero": {
-    "media": 85.36666666666666,
-    "dp": 3.7461090925563463,
-    "min": 77.0,
+    "execucoes": 30,
+    "execucoes_em_que_ocorreu": 30,
+    "media": 85.56666666666666,
+    "dp": 3.058998408689978,
+    "min": 82.0,
     "max": 98.0
   },
   "infectados_no_passo_119": {
@@ -43,10 +45,10 @@
     "max": 100.0
   },
   "casos_ao_final_com_infection_rate_0.95": {
-    "media": 9.4,
-    "dp": 6.292853089020909,
+    "media": 9.6,
+    "dp": 6.752777206453653,
     "min": 1.0,
-    "max": 17.0
+    "max": 19.0
   },
   "casos_ao_final_com_infection_rate_1.0": {
     "media": 1.0,

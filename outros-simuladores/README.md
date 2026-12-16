@@ -62,8 +62,8 @@ $C/venv-mesa/bin/python repetibilidade.py --sim mesa_virus --saida $R
 VIRUS_NUM_NODES=1000 $C/venv-mesa/bin/python repetibilidade.py --sim mesa_virus --saida $R
 MESA_FONTE=$C/repos/mesa $C/venv-mesa-main/bin/python repetibilidade.py --sim mesa_virus --saida $R
 MESA_FONTE=$C/repos/mesa VIRUS_NUM_NODES=1000 $C/venv-mesa-main/bin/python repetibilidade.py --sim mesa_virus --saida $R
-$C/venv-covid/bin/python repetibilidade.py --sim covid_abm --saida $R
-$C/venv-epidemic/bin/python repetibilidade.py --sim abm_epidemic --saida $R
+$C/venv-covid/bin/python repetibilidade.py --sim covid_abm --saida $R   # repetido em execucao2 (só o JSON)
+$C/venv-epidemic/bin/python repetibilidade.py --sim abm_epidemic --saida $R   # repetido em execucao2 a execucao5 (só o JSON)
 
 # 3. Recuperação de parâmetros (4 processos)
 $C/venv-eclesiasim/bin/python recuperacao.py --sim eclesiasim_original --saida $R   # controle: reproduz a Tabela 2 do artigo
@@ -77,6 +77,32 @@ $C/venv-epidemic/bin/python efeitos.py --sim abm_epidemic --saida $R
 ABM_EPIDEMIC_REPO=$C/repos-corrigidos/abm-epidemic $C/venv-epidemic/bin/python efeitos.py --sim abm_epidemic --saida $R
 $C/venv-covid/bin/python efeitos.py --sim covid_abm --saida $R
 ```
+
+## Como ler os resultados
+
+- Séries distintas (`series_distintas`): número de séries diferentes entre as 300 execuções de uma condição. A *seed* não entra na comparação, como nos programas do artigo.
+- Parcela da variância dentro da *seed* (`parcela_da_variancia_dentro_da_seed`): soma de quadrados do pico dentro das *seeds* dividida pela soma de quadrados total. O valor fica entre 0 e 1.
+- Séries distintas entre as 30 *seeds* (`series_distintas_entre_30_seeds`): os geradores globais voltam ao mesmo estado antes de cada *seed*, e só a *seed* do modelo muda. O valor é 30 nos seis arquivos.
+- Passo de um evento em `efeitos_*.json`: as estatísticas usam só as execuções em que o evento ocorreu. O campo `execucoes_em_que_ocorreu` traz essa contagem, e as estatísticas são `null` quando o evento não ocorre em nenhuma execução. Na cópia corrigida do ABM_Epidemic, os suscetíveis não chegam a zero em nenhuma das 30 execuções.
+
+## Resultados que mudam de uma execução do programa para outra
+
+Os resultados do Virus on Network e as condições A e B do COVID-Agent-Based-Model são iguais em toda execução do programa. Os resultados abaixo não são.
+
+- ABM_Epidemic, condições A e B, e `efeitos_abm_epidemic*.json`. O Mesa 0.8.7 guarda os agentes de cada célula da grade em um conjunto (`set`). A ordem de percurso de um conjunto de objetos depende do endereço de memória de cada objeto, e o modelo sorteia a infecção dos suscetíveis nessa ordem. O programa fixa a *seed* do modelo e os geradores globais, e a ordem ainda muda. Com o Mesa 1.2.1, que guarda os agentes em listas, a mesma *seed* repete a execução (`testes_abm_epidemic_mesa_1.2.1.txt`).
+- ABM_Epidemic e COVID-Agent-Based-Model, condição C. Sem o argumento *seed*, o Mesa 0.8.7 cria o gerador do modelo com `random.Random(None)`, que é iniciado pelo sistema operacional a cada execução.
+
+A tabela traz o menor e o maior valor do ABM_Epidemic em cinco execuções do programa (`repetibilidade_abm_epidemic.json` e `repetibilidade_abm_epidemic_execucao2.json` a `execucao5.json`).
+
+| Quantidade | Condição A | Condição B | Condição C |
+|---|---|---|---|
+| *Seeds* com as 10 execuções idênticas | 7 | 7 | 0 |
+| Séries distintas em 300 execuções | 105 a 115 | 107 a 113 | 300 |
+| Amplitude máxima do pico | 1 | 1 | 1 a 2 |
+| Amplitude máxima do passo do pico | 10 a 11 | 10 a 11 | 16 a 19 |
+| Parcela da variância dentro da *seed* | 0,24 a 0,30 | 0,24 a 0,32 | 0,88 a 0,90 |
+
+Na condição C do COVID-Agent-Based-Model, as duas execuções do programa (`repetibilidade_covid_abm.json` e `repetibilidade_covid_abm_execucao2.json`) dão 300 séries distintas, amplitude máxima do pico de 21 e de 25, e parcela da variância dentro da *seed* de 0,60 e de 0,65.
 
 ## Adaptações
 

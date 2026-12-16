@@ -1,28 +1,30 @@
 {
   "sim": "abm_epidemic_corrigido",
   "casos_ao_final_(100_menos_suscetiveis)": {
-    "media": 11.933333333333334,
-    "dp": 6.736075463033217,
+    "media": 10.766666666666667,
+    "dp": 5.751661429135264,
     "min": 1.0,
-    "max": 25.0
+    "max": 23.0
   },
   "pico_de_infectados": {
-    "media": 5.9,
-    "dp": 3.497289590920177,
+    "media": 5.833333333333333,
+    "dp": 3.0181443640586263,
     "min": 1.0,
-    "max": 15.0
+    "max": 11.0
   },
   "passo_em_que_os_suscetiveis_chegam_a_zero": {
-    "media": 119.0,
-    "dp": 0.0,
-    "min": 119.0,
-    "max": 119.0
+    "execucoes": 30,
+    "execucoes_em_que_ocorreu": 0,
+    "media": null,
+    "dp": null,
+    "min": null,
+    "max": null
   },
   "infectados_no_passo_119": {
-    "media": 5.633333333333334,
-    "dp": 3.7461090925563467,
+    "media": 5.466666666666667,
+    "dp": 3.3603502827813205,
     "min": 0.0,
-    "max": 15.0
+    "max": 11.0
   },
   "casos_ao_final_com_infection_rate_0.0": {
     "media": 1.0,
@@ -31,10 +33,10 @@
     "max": 1.0
   },
   "casos_ao_final_com_infection_rate_0.05": {
-    "media": 9.6,
-    "dp": 6.2574400161372346,
+    "media": 9.5,
+    "dp": 6.346477588219924,
     "min": 1.0,
-    "max": 17.0
+    "max": 18.0
   },
   "casos_ao_final_com_infection_rate_0.5": {
     "media": 100.0,

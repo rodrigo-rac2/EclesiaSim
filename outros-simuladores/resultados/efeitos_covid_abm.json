@@ -33,6 +33,8 @@
     "max": 1050.0
   },
   "primeira_coleta_sem_infectados_com_recovery_days_21_e_sd_0": {
+    "execucoes": 5,
+    "execucoes_em_que_ocorreu": 5,
     "media": 22.0,
     "dp": 0.0,
     "min": 22.0,

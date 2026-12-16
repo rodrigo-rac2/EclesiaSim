@@ -6,13 +6,13 @@
       "condicao": "A: seed fixa, globais diferentes",
       "execucoes": 300,
       "seeds_com_as_10_execucoes_identicas": 0,
-      "series_distintas": 283,
+      "series_distintas": 276,
       "amplitude_media_do_passo_do_pico": 10.9,
       "amplitude_maxima_do_passo_do_pico": 21.0,
       "amplitude_media_do_pico": 422.03333333333336,
       "amplitude_maxima_do_pico": 692.0,
       "pico_medio": 550.9866666666667,
-      "parcela_da_variancia_dentro_da_seed": 0.8906874898237865
+      "parcela_da_variancia_dentro_da_seed": 0.8042997399746568
     },
     {
       "condicao": "B: seed fixa, globais iguais",
@@ -27,5 +27,5 @@
       "parcela_da_variancia_dentro_da_seed": 0.0
     }
   ],
-  "series_distintas_entre_30_seeds": 29
+  "series_distintas_entre_30_seeds": 30
 }

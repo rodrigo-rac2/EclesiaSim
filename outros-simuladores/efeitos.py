@@ -29,12 +29,26 @@ def ms(v):
     return {"media": float(np.mean(v)), "dp": float(np.std(v, ddof=1)), "min": float(np.min(v)), "max": float(np.max(v))}
 
 
+def passo_do_evento(ocorre):
+    """Primeiro passo em que a condicao vale, ou None quando ela nao vale em nenhum passo."""
+    return int(ocorre.idxmax()) if ocorre.any() else None
+
+
+def ms_do_evento(passos):
+    """Estatisticas so das execucoes em que o evento ocorreu; null quando nao ha o que calcular."""
+    v = [p for p in passos if p is not None]
+    r = {"execucoes": len(passos), "execucoes_em_que_ocorreu": len(v)}
+    r.update({"media": float(np.mean(v)) if v else None, "dp": float(np.std(v, ddof=1)) if len(v) > 1 else None,
+              "min": float(np.min(v)) if v else None, "max": float(np.max(v)) if v else None})
+    return r
+
+
 out = {"sim": ad.NOME}
 if a.sim == "abm_epidemic":
     dfs = [rodar(s) for s in range(1, 31)]
     out["casos_ao_final_(100_menos_suscetiveis)"] = ms([100 - d.Susceptibles.iloc[-1] for d in dfs])
     out["pico_de_infectados"] = ms([d.Infected.max() for d in dfs])
-    out["passo_em_que_os_suscetiveis_chegam_a_zero"] = ms([int((d.Susceptibles == 0).idxmax()) if (d.Susceptibles == 0).any() else 119 for d in dfs])
+    out["passo_em_que_os_suscetiveis_chegam_a_zero"] = ms_do_evento([passo_do_evento(d.Susceptibles == 0) for d in dfs])
     out["infectados_no_passo_119"] = ms([d.Infected.iloc[-1] for d in dfs])
     for taxa in [0.0, 0.05, 0.5, 0.95, 1.0]:
         out[f"casos_ao_final_com_infection_rate_{taxa}"] = ms([100 - rodar(s, infection_rate=taxa).Susceptibles.iloc[-1] for s in range(1, 11)])
@@ -52,6 +66,6 @@ if a.sim == "covid_abm":
     d3 = [rodar(s, reinfection_rate=0.05) for s in range(1, 11)]
     out["maior_soma_dos_estados_com_reinfection_rate_0.05"] = ms([d[ad.ESTADOS].sum(axis=1).max() for d in d3])
     d4 = [rodar(s, ptrans=0.0, death_rate=0.0, I0=0.2, recovery_days=21, recovery_sd=0) for s in range(1, 6)]
-    out["primeira_coleta_sem_infectados_com_recovery_days_21_e_sd_0"] = ms([int((d.infected == 0).idxmax()) for d in d4])
+    out["primeira_coleta_sem_infectados_com_recovery_days_21_e_sd_0"] = ms_do_evento([passo_do_evento(d.infected == 0) for d in d4])
 json.dump(out, open(os.path.join(a.saida, f"efeitos_{ad.NOME}.json"), "w"), indent=2)
 print(json.dumps(out, indent=2))

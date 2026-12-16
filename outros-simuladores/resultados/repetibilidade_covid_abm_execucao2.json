@@ -1,0 +1,43 @@
+{
+  "sim": "covid_abm",
+  "serie": "infected",
+  "condicoes": [
+    {
+      "condicao": "A: seed fixa, globais diferentes",
+      "execucoes": 300,
+      "seeds_com_as_10_execucoes_identicas": 0,
+      "series_distintas": 300,
+      "amplitude_media_do_passo_do_pico": 1.5666666666666667,
+      "amplitude_maxima_do_passo_do_pico": 2.0,
+      "amplitude_media_do_pico": 15.4,
+      "amplitude_maxima_do_pico": 23.0,
+      "pico_medio": 980.16,
+      "parcela_da_variancia_dentro_da_seed": 0.9223748814227187
+    },
+    {
+      "condicao": "B: seed fixa, globais iguais",
+      "execucoes": 300,
+      "seeds_com_as_10_execucoes_identicas": 30,
+      "series_distintas": 30,
+      "amplitude_media_do_passo_do_pico": 0.0,
+      "amplitude_maxima_do_passo_do_pico": 0.0,
+      "amplitude_media_do_pico": 0.0,
+      "amplitude_maxima_do_pico": 0.0,
+      "pico_medio": 980.5666666666667,
+      "parcela_da_variancia_dentro_da_seed": 0.0
+    },
+    {
+      "condicao": "C: sem seed no construtor, globais iguais",
+      "execucoes": 300,
+      "seeds_com_as_10_execucoes_identicas": 0,
+      "series_distintas": 300,
+      "amplitude_media_do_passo_do_pico": 1.0,
+      "amplitude_maxima_do_passo_do_pico": 2.0,
+      "amplitude_media_do_pico": 13.266666666666667,
+      "amplitude_maxima_do_pico": 25.0,
+      "pico_medio": 979.7033333333334,
+      "parcela_da_variancia_dentro_da_seed": 0.6535849838769812
+    }
+  ],
+  "series_distintas_entre_30_seeds": 30
+}

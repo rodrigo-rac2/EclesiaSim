@@ -69,7 +69,8 @@ if __name__ == "__main__":
     d, r = condicao("B: seed fixa, globais iguais", lambda s, r: s); todas.append(d); resumos.append(r)
     if "com_seed" in ad.simular.__code__.co_varnames:
         d, r = condicao("C: sem seed no construtor, globais iguais", lambda s, r: s, com_seed=False); todas.append(d); resumos.append(r)
-    # seeds diferentes dao series diferentes (condicao B, primeira execucao de cada seed)
+    # seeds diferentes dao series diferentes: os geradores globais sao fixados uma vez, antes da
+    # primeira seed, e avancam entre as 30 execucoes (nao e a condicao B, que os fixa a cada execucao)
     random.seed(1); np.random.seed(1)
     distintas = len({tuple(ad.simular({}, s)[ad.SERIE]) for s in SEEDS})
     saida = {"sim": ad.NOME, "serie": ad.SERIE, "condicoes": resumos, "series_distintas_entre_30_seeds": distintas}

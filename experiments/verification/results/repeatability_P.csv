@@ -1,4 +1,4 @@
-semente_modelo,estado_global,hash_serie,pico,t_pico,final,inativos_final,nao_crentes_final
+model_seed,global_state,series_hash,peak,t_peak,final,final_inactive,final_non_believers
 1,1001,8446f20e7bb933a4,350,34,173,379,448
 1,1002,bd7685e3d41070ad,331,35,162,356,482
 1,1003,3597105da0edd403,313,38,133,310,557

@@ -1,8 +1,8 @@
 {
   "sim": "covid_abm",
-  "serie": "infected",
-  "pontos": 91,
-  "parametros_verdadeiros": {
+  "series": "infected",
+  "points": 91,
+  "true_parameters": {
     "ptrans": 0.25,
     "I0": 0.01,
     "progression_period": 3,
@@ -13,7 +13,7 @@
     "recovery_sd": 7,
     "severe": 0.18
   },
-  "limites": {
+  "bounds": {
     "ptrans": [
       0.0,
       1.0
@@ -51,50 +51,50 @@
       0.9
     ]
   },
-  "aptidao_parametros_verdadeiros": 16.73009835924956,
-  "aptidao_verdadeiros_30x_globais_fixados_valores_distintos": 1,
-  "aptidao_verdadeiros_30x_globais_fixados_min_max": [
+  "fitness_true_parameters": 16.73009835924956,
+  "fitness_true_30x_globals_fixed_distinct_values": 1,
+  "fitness_true_30x_globals_fixed_min_max": [
     16.73009835924956,
     16.73009835924956
   ],
-  "aptidao_verdadeiros_30x_globais_livres_valores_distintos": 30,
-  "aptidao_verdadeiros_30x_globais_livres_min_max": [
+  "fitness_true_30x_globals_free_distinct_values": 30,
+  "fitness_true_30x_globals_free_min_max": [
     8.092070563473404,
     28.29520541722051
   ],
-  "rmse_30_verdadeiros_media": 17.436334514378586,
-  "rmse_30_verdadeiros_dp": 10.93234164511548,
-  "erro_padrao_media_de_3": 6.311790391680379,
-  "aptidao_min_geracao_0": [
+  "rmse_30_true_mean": 17.436334514378586,
+  "rmse_30_true_sd": 10.93234164511548,
+  "standard_error_of_mean_of_3": 6.311790391680379,
+  "min_fitness_generation_0": [
     84.43745424730179,
     77.92852983092779,
     32.523095767420905
   ],
-  "aptidao_min_geracao_10": [
+  "min_fitness_generation_10": [
     13.747054985876048,
     27.158068823409952,
     29.470976259693895
   ],
-  "aptidao_melhor_por_rodada": [
+  "best_fitness_by_run": [
     13.747054985876048,
     21.067652174136356,
     28.803511798786094
   ],
-  "rmse_30_solucoes_media": [
+  "rmse_30_solutions_mean": [
     18.972826743765367,
     28.43273051293664,
     37.030796510294955
   ],
-  "diferenca_rmse_verdadeiros_menos_solucoes": [
+  "rmse_difference_true_minus_solutions": [
     -1.5364922293867807,
     -10.996395998558054,
     -19.59446199591637
   ],
-  "parametros_recuperados_por_rodada": [
+  "parameters_recovered_by_run": [
     5,
     2,
     0
   ],
-  "total_de_parametros": 9,
-  "recuperou_todos_nas_tres_rodadas": false
+  "total_parameters": 9,
+  "recovered_all_in_the_three_runs": false
 }

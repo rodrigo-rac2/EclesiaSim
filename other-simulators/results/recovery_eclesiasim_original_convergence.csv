@@ -1,4 +1,4 @@
-sim,semente_ga,geracao,rmse_min,rmse_medio
+sim,ga_seed,generation,rmse_min,rmse_mean
 eclesiasim_original,1,0,69.26142319613012,221.83415535431854
 eclesiasim_original,1,1,41.571754195645845,207.83474078253494
 eclesiasim_original,1,2,38.269786854266464,177.63728176834334

@@ -1,4 +1,4 @@
-sim,semente_ga,geracao,rmse_min,rmse_medio
+sim,ga_seed,generation,rmse_min,rmse_mean
 mesa_virus,1,0,0.8916958050001682,2.332539821840467
 mesa_virus,1,1,0.8861832867334597,2.1535544067718284
 mesa_virus,1,2,0.8861832867334597,1.9460287228206257

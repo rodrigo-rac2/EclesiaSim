@@ -1,4 +1,4 @@
-sim,semente_ga,geracao,rmse_min,rmse_medio
+sim,ga_seed,generation,rmse_min,rmse_mean
 covid_abm,1,0,84.43745424730179,336.31423183777275
 covid_abm,1,1,42.04038374575632,226.06226748070694
 covid_abm,1,2,77.55567927324091,196.7667068661571

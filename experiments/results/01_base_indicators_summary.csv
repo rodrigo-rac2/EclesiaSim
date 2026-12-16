@@ -1,9 +1,9 @@
 ,mean,std,min,max
-membresia_inicial,50.37,7.74,37.0,64.0
-membresia_pico,311.83,36.82,214.0,396.0
-t_pico,38.4,6.61,26.0,52.0
-membresia_final,159.0,21.71,117.0,213.0
-entusiastas_final,1.57,4.22,0.0,20.0
-discipulos_final,157.43,21.41,117.0,213.0
-inativos_final,308.03,33.51,233.0,382.0
-nao_crentes_final,532.97,49.98,425.0,631.0
+initial_membership,50.37,7.74,37.0,64.0
+peak_membership,311.83,36.82,214.0,396.0
+t_peak,38.4,6.61,26.0,52.0
+final_membership,159.0,21.71,117.0,213.0
+final_enthusiasts,1.57,4.22,0.0,20.0
+final_disciples,157.43,21.41,117.0,213.0
+final_inactive,308.03,33.51,233.0,382.0
+final_non_believers,532.97,49.98,425.0,631.0

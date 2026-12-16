@@ -1,20 +1,20 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- $CACHE/venv-mesa-main/bin/python
-rootdir: outros-simuladores
+rootdir: other-simulators
 collecting ... collected 12 items
 
-testes/test_mesa_virus.py::test_v01_soma_dos_estados_igual_a_populacao PASSED
-testes/test_mesa_virus.py::test_v02_cada_chamada_de_step_percorre_os_agentes_uma_vez PASSED
-testes/test_mesa_virus.py::test_v03_contador_de_passos_e_coletas_iguais_ao_numero_de_chamadas PASSED
-testes/test_mesa_virus.py::test_v04_seed_do_modelo_repete_a_execucao_com_outro_estado_global PASSED
-testes/test_mesa_virus.py::test_v04b_mesma_seed_e_mesmo_estado_global_repetem_e_seeds_diferentes_diferem PASSED
-testes/test_mesa_virus.py::test_v05_nenhuma_transicao_proibida PASSED
-testes/test_mesa_virus.py::test_v06_degenerado_sem_transmissao_os_infectados_nao_aumentam PASSED
-testes/test_mesa_virus.py::test_v07_extremo_sem_recuperacao_nao_ha_resistentes_nem_queda_de_infectados PASSED
-testes/test_mesa_virus.py::test_v08_extremo_sem_surto_inicial_nada_muda PASSED
-testes/test_mesa_virus.py::test_v09_extremo_sem_ganho_de_resistencia_nao_ha_resistentes PASSED
-testes/test_mesa_virus.py::test_v10_surto_inicial_tem_o_tamanho_pedido PASSED
-testes/test_mesa_virus.py::test_v11_grau_medio_da_rede_igual_ao_parametro grau medio 2.9979 erro padrao 0.0143
+tests/test_mesa_virus.py::test_v01_state_counts_sum_to_population PASSED
+tests/test_mesa_virus.py::test_v02_each_step_call_visits_the_agents_once PASSED
+tests/test_mesa_virus.py::test_v03_step_counter_and_collections_equal_the_number_of_calls PASSED
+tests/test_mesa_virus.py::test_v04_model_seed_reproduces_the_run_with_another_global_state PASSED
+tests/test_mesa_virus.py::test_v04b_same_seed_and_same_global_state_reproduce_and_different_seeds_differ PASSED
+tests/test_mesa_virus.py::test_v05_no_forbidden_transition PASSED
+tests/test_mesa_virus.py::test_v06_degenerate_no_transmission_infected_do_not_increase PASSED
+tests/test_mesa_virus.py::test_v07_extreme_no_recovery_no_resistant_and_no_drop_in_infected PASSED
+tests/test_mesa_virus.py::test_v08_extreme_no_initial_outbreak_nothing_changes PASSED
+tests/test_mesa_virus.py::test_v09_extreme_no_resistance_gain_no_resistant PASSED
+tests/test_mesa_virus.py::test_v10_initial_outbreak_has_the_requested_size PASSED
+tests/test_mesa_virus.py::test_v11_mean_network_degree_equals_the_parameter mean degree 2.9979 standard error 0.0143
 PASSED
 
 ============================== 12 passed in 2.35s ==============================

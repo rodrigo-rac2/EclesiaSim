@@ -1,12 +1,12 @@
 ,O,P,S,PS,PSA
-T1_conservacao_da_populacao,passou,passou,passou,passou,passou
-T2_uma_varredura_por_chamada_de_step,FALHOU,passou,FALHOU,passou,passou
-T3_contador_de_passos_igual_ao_numero_de_chamadas,FALHOU,passou,FALHOU,passou,passou
-T4_semente_do_modelo_repete_a_execucao,FALHOU,FALHOU,passou,passou,passou
-T5_nenhuma_transicao_proibida,passou,passou,passou,passou,passou
-T6_degenerado_beta_zero_sem_conversao,passou,passou,passou,passou,passou
-T7_extremo_p_saida_zero_sem_inativos,passou,passou,passou,passou,passou
-T8_extremo_sem_entusiastas_iniciais_nada_muda,passou,passou,passou,passou,passou
-T9_entusiasmo_inicial_dura_tau_chamadas,FALHOU,passou,FALHOU,passou,passou
-T10_rede_estrela_executa_e_conserva,passou,passou,passou,passou,passou
-aprovados,6 de 10,9 de 10,7 de 10,10 de 10,10 de 10
+T1_population_conservation,passed,passed,passed,passed,passed
+T2_one_sweep_per_step_call,FAILED,passed,FAILED,passed,passed
+T3_step_counter_equals_number_of_calls,FAILED,passed,FAILED,passed,passed
+T4_model_seed_reproduces_the_run,FAILED,FAILED,passed,passed,passed
+T5_no_forbidden_transition,passed,passed,passed,passed,passed
+T6_degenerate_beta_zero_no_conversion,passed,passed,passed,passed,passed
+T7_extreme_p_exit_zero_no_inactive,passed,passed,passed,passed,passed
+T8_extreme_no_initial_enthusiasts_nothing_changes,passed,passed,passed,passed,passed
+T9_initial_enthusiasm_lasts_tau_calls,FAILED,passed,FAILED,passed,passed
+T10_star_network_runs_and_conserves,passed,passed,passed,passed,passed
+tests_passed,6 of 10,9 of 10,7 of 10,10 of 10,10 of 10

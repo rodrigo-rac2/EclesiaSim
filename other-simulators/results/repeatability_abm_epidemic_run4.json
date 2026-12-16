@@ -1,43 +1,43 @@
 {
   "sim": "abm_epidemic",
-  "serie": "Infected",
-  "condicoes": [
+  "series": "Infected",
+  "conditions": [
     {
-      "condicao": "A: seed fixa, globais diferentes",
-      "execucoes": 300,
-      "seeds_com_as_10_execucoes_identicas": 7,
-      "series_distintas": 115,
-      "amplitude_media_do_passo_do_pico": 3.6,
-      "amplitude_maxima_do_passo_do_pico": 11.0,
-      "amplitude_media_do_pico": 0.13333333333333333,
-      "amplitude_maxima_do_pico": 1.0,
-      "pico_medio": 99.91,
-      "parcela_da_variancia_dentro_da_seed": 0.297110297110297
+      "condition": "A: fixed seed, different globals",
+      "runs": 300,
+      "seeds_with_the_10_runs_identical": 7,
+      "distinct_series": 115,
+      "mean_range_of_peak_step": 3.6,
+      "maximum_range_of_peak_step": 11.0,
+      "mean_range_of_peak": 0.13333333333333333,
+      "maximum_range_of_peak": 1.0,
+      "mean_peak": 99.91,
+      "variance_share_within_seed": 0.297110297110297
     },
     {
-      "condicao": "B: seed fixa, globais iguais",
-      "execucoes": 300,
-      "seeds_com_as_10_execucoes_identicas": 7,
-      "series_distintas": 113,
-      "amplitude_media_do_passo_do_pico": 3.3333333333333335,
-      "amplitude_maxima_do_passo_do_pico": 10.0,
-      "amplitude_media_do_pico": 0.16666666666666666,
-      "amplitude_maxima_do_pico": 1.0,
-      "pico_medio": 99.90333333333334,
-      "parcela_da_variancia_dentro_da_seed": 0.30156508461636344
+      "condition": "B: fixed seed, same globals",
+      "runs": 300,
+      "seeds_with_the_10_runs_identical": 7,
+      "distinct_series": 113,
+      "mean_range_of_peak_step": 3.3333333333333335,
+      "maximum_range_of_peak_step": 10.0,
+      "mean_range_of_peak": 0.16666666666666666,
+      "maximum_range_of_peak": 1.0,
+      "mean_peak": 99.90333333333334,
+      "variance_share_within_seed": 0.30156508461636344
     },
     {
-      "condicao": "C: sem seed no construtor, globais iguais",
-      "execucoes": 300,
-      "seeds_com_as_10_execucoes_identicas": 0,
-      "series_distintas": 300,
-      "amplitude_media_do_passo_do_pico": 10.033333333333333,
-      "amplitude_maxima_do_passo_do_pico": 16.0,
-      "amplitude_media_do_pico": 0.6666666666666666,
-      "amplitude_maxima_do_pico": 1.0,
-      "pico_medio": 99.88666666666667,
-      "parcela_da_variancia_dentro_da_seed": 0.8757187085360463
+      "condition": "C: no seed in the constructor, same globals",
+      "runs": 300,
+      "seeds_with_the_10_runs_identical": 0,
+      "distinct_series": 300,
+      "mean_range_of_peak_step": 10.033333333333333,
+      "maximum_range_of_peak_step": 16.0,
+      "mean_range_of_peak": 0.6666666666666666,
+      "maximum_range_of_peak": 1.0,
+      "mean_peak": 99.88666666666667,
+      "variance_share_within_seed": 0.8757187085360463
     }
   ],
-  "series_distintas_entre_30_seeds": 30
+  "distinct_series_across_30_seeds": 30
 }

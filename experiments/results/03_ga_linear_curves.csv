@@ -1,4 +1,4 @@
-alvo,semente_ga,t,alvo_valor,membresia_media,membresia_dp
+target,ga_seed,t,target_value,membership_mean,membership_sd
 linear,1,0,40.0,26.033,3.737
 linear,1,1,44.706,32.1,5.956
 linear,1,2,49.412,34.933,6.913

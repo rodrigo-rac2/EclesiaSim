@@ -1,4 +1,4 @@
-semente,membresia_inicial,membresia_pico,t_pico,membresia_final,entusiastas_final,discipulos_final,inativos_final,nao_crentes_final
+seed,initial_membership,peak_membership,t_peak,final_membership,final_enthusiasts,final_disciples,final_inactive,final_non_believers
 1,54,298,40,165,12,153,315,520
 2,47,306,35,159,0,159,290,551
 3,50,311,44,144,0,144,331,525

@@ -1,8 +1,8 @@
 {
   "python": "3.13.12",
-  "plataforma": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
-  "processador": "arm",
-  "versoes": {
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "versions": {
     "mesa": "3.1.2",
     "deap": "1.4.3",
     "pandas": "2.3.3",
@@ -10,24 +10,24 @@
     "networkx": "2.8.8",
     "matplotlib": "3.10.6"
   },
-  "varreduras_por_chamada_step_(5_primeiras)": [
+  "sweeps_per_step_call_(5_first_calls)": [
     2.0,
     1.0,
     1.0,
     1.0,
     1.0
   ],
-  "model.steps_apos_5_chamadas": 6,
-  "simulator.time_apos_5_chamadas": 1,
-  "conservacao_populacao": true,
-  "linhas_da_serie": 120,
-  "rede_padrao": {
-    "grau_medio": 4.0,
-    "grau_min": 2,
-    "grau_max": 6,
-    "fracao_grau<=3": 0.149
+  "model.steps_after_5_calls": 6,
+  "simulator.time_after_5_calls": 1,
+  "population_conservation": true,
+  "series_rows": 120,
+  "default_network": {
+    "degree_mean": 4.0,
+    "degree_min": 2,
+    "degree_max": 6,
+    "fraction_degree<=3": 0.149
   },
-  "mesma_semente_global_e_do_modelo_reproduz": true,
-  "so_semente_do_modelo_reproduz": false,
-  "tempo_medio_por_simulacao_s": 0.3220380668004509
+  "same_global_and_model_seed_reproduces": true,
+  "model_seed_alone_reproduces": false,
+  "mean_time_per_simulation_s": 0.3220380668004509
 }

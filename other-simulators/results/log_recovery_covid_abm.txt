@@ -1,11 +1,11 @@
-{"sim": "covid_abm", "semente_ga": 1, "aptidao": 13.747054985876048, "ptrans": 0.23082832179092416, "I0": 0.013994592481594978, "progression_period": 4.307604851027493, "progression_sd": 1.782082463715597, "reinfection_rate": 0.0, "death_rate": 0.0965, "recovery_days": 22.85499779005417, "recovery_sd": 8.321140591507607, "severe": 0.0, "genes_fora_dos_limites": 3, "avaliacoes": 908, "tempo_s": 423.2, "rmse_30_media": 18.972826743765367, "rmse_30_dp": 8.314322993127742, "recuperado_ptrans": true, "recuperado_I0": false, "recuperado_progression_period": false, "recuperado_progression_sd": true, "recuperado_reinfection_rate": true, "recuperado_death_rate": false, "recuperado_recovery_days": true, "recuperado_recovery_sd": true, "recuperado_severe": false, "recuperados": 5}
-{"sim": "covid_abm", "semente_ga": 2, "aptidao": 21.067652174136356, "ptrans": 0.19953592137663442, "I0": 0.023974644048665145, "progression_period": 3.4723782022728082, "progression_sd": 4.5376391870270485, "reinfection_rate": 0.05, "death_rate": 0.0553783804219519, "recovery_days": 16.808651765064774, "recovery_sd": 2.8723608134896876, "severe": 0.4683262523366853, "genes_fora_dos_limites": 1, "avaliacoes": 935, "tempo_s": 555.0, "rmse_30_media": 28.43273051293664, "rmse_30_dp": 7.096330563301806, "recuperado_ptrans": false, "recuperado_I0": false, "recuperado_progression_period": true, "recuperado_progression_sd": false, "recuperado_reinfection_rate": false, "recuperado_death_rate": false, "recuperado_recovery_days": true, "recuperado_recovery_sd": false, "recuperado_severe": false, "recuperados": 2}
-{"sim": "covid_abm", "semente_ga": 3, "aptidao": 28.803511798786094, "ptrans": 0.15744556383167185, "I0": 0.026408256490003525, "progression_period": 11.891168979598897, "progression_sd": 0.30917659036051476, "reinfection_rate": 0.022333624852884287, "death_rate": 0.0, "recovery_days": 16.695263393176027, "recovery_sd": 4.181260150548839, "severe": 0.32463058805820943, "genes_fora_dos_limites": 1, "avaliacoes": 926, "tempo_s": 351.3, "rmse_30_media": 37.030796510294955, "rmse_30_dp": 8.036606277902546, "recuperado_ptrans": false, "recuperado_I0": false, "recuperado_progression_period": false, "recuperado_progression_sd": false, "recuperado_reinfection_rate": false, "recuperado_death_rate": false, "recuperado_recovery_days": false, "recuperado_recovery_sd": false, "recuperado_severe": false, "recuperados": 0}
+{"sim": "covid_abm", "ga_seed": 1, "fitness": 13.747054985876048, "ptrans": 0.23082832179092416, "I0": 0.013994592481594978, "progression_period": 4.307604851027493, "progression_sd": 1.782082463715597, "reinfection_rate": 0.0, "death_rate": 0.0965, "recovery_days": 22.85499779005417, "recovery_sd": 8.321140591507607, "severe": 0.0, "genes_out_of_bounds": 3, "evaluations": 908, "time_s": 423.2, "rmse_30_mean": 18.972826743765367, "rmse_30_sd": 8.314322993127742, "recovered_ptrans": true, "recovered_I0": false, "recovered_progression_period": false, "recovered_progression_sd": true, "recovered_reinfection_rate": true, "recovered_death_rate": false, "recovered_recovery_days": true, "recovered_recovery_sd": true, "recovered_severe": false, "recovered": 5}
+{"sim": "covid_abm", "ga_seed": 2, "fitness": 21.067652174136356, "ptrans": 0.19953592137663442, "I0": 0.023974644048665145, "progression_period": 3.4723782022728082, "progression_sd": 4.5376391870270485, "reinfection_rate": 0.05, "death_rate": 0.0553783804219519, "recovery_days": 16.808651765064774, "recovery_sd": 2.8723608134896876, "severe": 0.4683262523366853, "genes_out_of_bounds": 1, "evaluations": 935, "time_s": 555.0, "rmse_30_mean": 28.43273051293664, "rmse_30_sd": 7.096330563301806, "recovered_ptrans": false, "recovered_I0": false, "recovered_progression_period": true, "recovered_progression_sd": false, "recovered_reinfection_rate": false, "recovered_death_rate": false, "recovered_recovery_days": true, "recovered_recovery_sd": false, "recovered_severe": false, "recovered": 2}
+{"sim": "covid_abm", "ga_seed": 3, "fitness": 28.803511798786094, "ptrans": 0.15744556383167185, "I0": 0.026408256490003525, "progression_period": 11.891168979598897, "progression_sd": 0.30917659036051476, "reinfection_rate": 0.022333624852884287, "death_rate": 0.0, "recovery_days": 16.695263393176027, "recovery_sd": 4.181260150548839, "severe": 0.32463058805820943, "genes_out_of_bounds": 1, "evaluations": 926, "time_s": 351.3, "rmse_30_mean": 37.030796510294955, "rmse_30_sd": 8.036606277902546, "recovered_ptrans": false, "recovered_I0": false, "recovered_progression_period": false, "recovered_progression_sd": false, "recovered_reinfection_rate": false, "recovered_death_rate": false, "recovered_recovery_days": false, "recovered_recovery_sd": false, "recovered_severe": false, "recovered": 0}
 {
   "sim": "covid_abm",
-  "serie": "infected",
-  "pontos": 91,
-  "parametros_verdadeiros": {
+  "series": "infected",
+  "points": 91,
+  "true_parameters": {
     "ptrans": 0.25,
     "I0": 0.01,
     "progression_period": 3,
@@ -16,7 +16,7 @@
     "recovery_sd": 7,
     "severe": 0.18
   },
-  "limites": {
+  "bounds": {
     "ptrans": [
       0.0,
       1.0
@@ -54,50 +54,50 @@
       0.9
     ]
   },
-  "aptidao_parametros_verdadeiros": 16.73009835924956,
-  "aptidao_verdadeiros_30x_globais_fixados_valores_distintos": 1,
-  "aptidao_verdadeiros_30x_globais_fixados_min_max": [
+  "fitness_true_parameters": 16.73009835924956,
+  "fitness_true_30x_globals_fixed_distinct_values": 1,
+  "fitness_true_30x_globals_fixed_min_max": [
     16.73009835924956,
     16.73009835924956
   ],
-  "aptidao_verdadeiros_30x_globais_livres_valores_distintos": 30,
-  "aptidao_verdadeiros_30x_globais_livres_min_max": [
+  "fitness_true_30x_globals_free_distinct_values": 30,
+  "fitness_true_30x_globals_free_min_max": [
     8.092070563473404,
     28.29520541722051
   ],
-  "rmse_30_verdadeiros_media": 17.436334514378586,
-  "rmse_30_verdadeiros_dp": 10.93234164511548,
-  "erro_padrao_media_de_3": 6.311790391680379,
-  "aptidao_min_geracao_0": [
+  "rmse_30_true_mean": 17.436334514378586,
+  "rmse_30_true_sd": 10.93234164511548,
+  "standard_error_of_mean_of_3": 6.311790391680379,
+  "min_fitness_generation_0": [
     84.43745424730179,
     77.92852983092779,
     32.523095767420905
   ],
-  "aptidao_min_geracao_10": [
+  "min_fitness_generation_10": [
     13.747054985876048,
     27.158068823409952,
     29.470976259693895
   ],
-  "aptidao_melhor_por_rodada": [
+  "best_fitness_by_run": [
     13.747054985876048,
     21.067652174136356,
     28.803511798786094
   ],
-  "rmse_30_solucoes_media": [
+  "rmse_30_solutions_mean": [
     18.972826743765367,
     28.43273051293664,
     37.030796510294955
   ],
-  "diferenca_rmse_verdadeiros_menos_solucoes": [
+  "rmse_difference_true_minus_solutions": [
     -1.5364922293867807,
     -10.996395998558054,
     -19.59446199591637
   ],
-  "parametros_recuperados_por_rodada": [
+  "parameters_recovered_by_run": [
     5,
     2,
     0
   ],
-  "total_de_parametros": 9,
-  "recuperou_todos_nas_tres_rodadas": false
+  "total_parameters": 9,
+  "recovered_all_in_the_three_runs": false
 }

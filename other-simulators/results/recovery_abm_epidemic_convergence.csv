@@ -1,4 +1,4 @@
-sim,semente_ga,geracao,rmse_min,rmse_medio
+sim,ga_seed,generation,rmse_min,rmse_mean
 abm_epidemic,1,0,3.2869324356003795,43.64330606229415
 abm_epidemic,1,1,2.3965382271790614,26.120800426084674
 abm_epidemic,1,2,2.3965382271790614,12.623363241707828

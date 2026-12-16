@@ -1,4 +1,4 @@
-alvo,semente_ga,geracao,rmse_min,rmse_medio
+target,ga_seed,generation,rmse_min,rmse_mean
 linear,1,0,129.98508500217557,344.7806138618925
 linear,1,1,88.99197803267738,308.90902898659544
 linear,1,2,88.99197803267738,274.04458359947364

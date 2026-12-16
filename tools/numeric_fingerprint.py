@@ -8,6 +8,7 @@ For every text file under a results folder, three fingerprints are computed:
   leaves   JSON only: the sorted numeric leaves, as written.
 Numbers are compared as the exact text stored in the file, never as parsed floats.
 Digits that belong to a name (T10, rmse_30_mean, run2) are not numeric tokens.
+A number written right after a literal backslash-n, as in a stored pytest report, is one.
 """
 import csv
 import hashlib
@@ -17,7 +18,9 @@ import re
 import sys
 
 RESULT_DIRS = ("resultados", "results")
-TOKEN = re.compile(r"(?<![A-Za-z_])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+# A token starts where no letter, underscore, digit or decimal point comes before it,
+# or right after a literal "\\n" written inside a stored pytest report.
+TOKEN = re.compile(r"(?:(?<![A-Za-z_0-9.])|(?<=\\n))-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 
 

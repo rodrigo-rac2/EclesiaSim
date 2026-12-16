@@ -17,10 +17,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--sim", required=True)
 ap.add_argument("--saida", required=True)
 a = ap.parse_args()
+from adaptadores.base import parar  # noqa: E402
+
 ad = importlib.import_module(f"adaptadores.{a.sim}")
 
 
 def rodar(s, **p):
+    # o sinalizador interrompe antes de cada simulacao, sem gravar resultados parciais
+    if parar():
+        sys.exit("PARAR encontrado")
     random.seed(s); np.random.seed(s)
     return ad.simular(p, s)
 

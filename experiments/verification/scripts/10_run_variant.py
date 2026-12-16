@@ -1,173 +1,173 @@
-"""Executa todas as medidas de verificacao em UMA variante do codigo do EclesiaSim.
+"""Run all the verification measurements on ONE variant of the EclesiaSim code.
 
-Uso: python 10_executar_variante.py --codigo <pasta com agentes.py, modelo.py, calibracao_ga.py> --rotulo O --saida <pasta>
+Usage: python 10_run_variant.py --code <folder with agents.py, model.py, ga_calibration.py> --label O --output <folder>
 
-Cada variante roda em um processo proprio, porque os modulos se chamam sempre `modelo` e `agentes`.
-Nada aqui altera o codigo da variante. As medidas sao:
-  1. varreduras de agentes por chamada de step() e contador model.steps
-  2. execucao base: sementes 1 a 30, 121 pontos, gerador global fixado com a mesma semente (protocolo dos experimentos anteriores)
-  3. repetibilidade: semente do modelo 1 a 30, cada uma com 10 estados diferentes do gerador global (1001 a 1010)
-  4. ruido da aptidao: avaliar_fitness() do repositorio, mesmo individuo, 30 estados do gerador global (2001 a 2030)
-  5. testes de verificacao (invariantes, testes degenerados e de condicao extrema)
-  6. rastreamento (traces): duracao observada do entusiasmo dos convertidos e transicoes observadas entre coletas
+Each variant runs in its own process, because the modules are always named `model` and `agents`.
+Nothing here changes the code of the variant. The measurements are:
+  1. agent sweeps per call to step() and the model.steps counter
+  2. base run: seeds 1 to 30, 121 points, global generator fixed with the same seed (protocol of the earlier experiments)
+  3. repeatability: model seed 1 to 30, each with 10 different states of the global generator (1001 to 1010)
+  4. fitness noise: evaluate_fitness() of the repository, same individual, 30 states of the global generator (2001 to 2030)
+  5. verification tests (invariants, degenerate tests and extreme-condition tests)
+  6. tracing (traces): observed duration of the enthusiasm of the converts and transitions observed between collections
 """
 import argparse, hashlib, json, os, random, sys, time
 import numpy as np
 import pandas as pd
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--codigo", required=True)
-ap.add_argument("--rotulo", required=True)
-ap.add_argument("--saida", required=True)
+ap.add_argument("--code", required=True)
+ap.add_argument("--label", required=True)
+ap.add_argument("--output", required=True)
 a = ap.parse_args()
-sys.path.insert(0, a.codigo)
-import agentes  # noqa: E402
-import modelo as mod  # noqa: E402
+sys.path.insert(0, a.code)
+import agents  # noqa: E402
+import model as mod  # noqa: E402
 
-os.makedirs(a.saida, exist_ok=True)
-EST = ["NAO_CRENTE", "ENTUSIASTA", "DISCIPULO", "INATIVO"]
-SEMENTES = range(1, 31)
-t_ini = time.perf_counter()
+os.makedirs(a.output, exist_ok=True)
+STATES = ["NON_BELIEVER", "ENTHUSIAST", "DISCIPLE", "INACTIVE"]
+SEEDS = range(1, 31)
+t_start = time.perf_counter()
 
 
-def rodar(semente_modelo, semente_global, pontos=120, **params):
-    """Coleta inicial e depois (pontos - 1) chamadas de step() com coleta, como em calibracao_ga.py."""
-    if semente_global is not None:
-        random.seed(semente_global)
-        np.random.seed(semente_global)
-    m = mod.EclesiaSimModel(seed=semente_modelo, **params)
+def run(model_seed, global_seed, points=120, **params):
+    """Initial collection and then (points - 1) calls to step() with a collection, as in ga_calibration.py."""
+    if global_seed is not None:
+        random.seed(global_seed)
+        np.random.seed(global_seed)
+    m = mod.EclesiaSimModel(seed=model_seed, **params)
     m.datacollector.collect(m)
-    for _ in range(pontos - 1):
+    for _ in range(points - 1):
         m.step()
         m.datacollector.collect(m)
     df = m.datacollector.get_model_vars_dataframe().reset_index(drop=True)
-    df["MEMBRESIA"] = df["ENTUSIASTA"] + df["DISCIPULO"]
+    df["MEMBERSHIP"] = df["ENTHUSIAST"] + df["DISCIPLE"]
     return df, m
 
 
-def rodar_com_rastro(semente, pontos=120, **params):
-    """Igual a rodar(), mas guarda o estado de cada agente em cada coleta."""
-    random.seed(semente); np.random.seed(semente)
-    m = mod.EclesiaSimModel(seed=semente, **params)
-    rastro = [[ag.estado for ag in m.fiel_agents]]
-    for _ in range(pontos - 1):
+def run_with_trace(seed, points=120, **params):
+    """Same as run(), but keeps the state of each agent at each collection."""
+    random.seed(seed); np.random.seed(seed)
+    m = mod.EclesiaSimModel(seed=seed, **params)
+    trace = [[ag.state for ag in m.congregant_agents]]
+    for _ in range(points - 1):
         m.step()
-        rastro.append([ag.estado for ag in m.fiel_agents])
-    return np.array(rastro), m
+        trace.append([ag.state for ag in m.congregant_agents])
+    return np.array(trace), m
 
 
-def indicadores(df):
-    return {"pico": int(df.MEMBRESIA.max()), "t_pico": int(df.MEMBRESIA.idxmax()),
-            "final": int(df.MEMBRESIA.iloc[-1]), "inativos_final": int(df.INATIVO.iloc[-1]),
-            "nao_crentes_final": int(df.NAO_CRENTE.iloc[-1])}
+def indicators(df):
+    return {"peak": int(df.MEMBERSHIP.max()), "t_peak": int(df.MEMBERSHIP.idxmax()),
+            "final": int(df.MEMBERSHIP.iloc[-1]), "final_inactive": int(df.INACTIVE.iloc[-1]),
+            "final_non_believers": int(df.NON_BELIEVER.iloc[-1])}
 
 
-out = {"rotulo": a.rotulo, "python": sys.version.split()[0]}
+out = {"label": a.label, "python": sys.version.split()[0]}
 
-# 1. Varreduras por chamada de step()
-cont = {"n": 0}
-orig = agentes.FielAgent.step
-def contado(self):
-    cont["n"] += 1
+# 1. Sweeps per call to step()
+count = {"n": 0}
+orig = agents.CongregantAgent.step
+def counted(self):
+    count["n"] += 1
     return orig(self)
-agentes.FielAgent.step = contado
+agents.CongregantAgent.step = counted
 random.seed(1); np.random.seed(1)
 m = mod.EclesiaSimModel(seed=1)
-varr = []
+sweeps = []
 for _ in range(5):
-    antes = cont["n"]; m.step(); varr.append((cont["n"] - antes) / m.num_agentes)
-agentes.FielAgent.step = orig
-out["varreduras_5_primeiras_chamadas"] = varr
-out["model.steps_apos_5_chamadas"] = int(m.steps)
+    before = count["n"]; m.step(); sweeps.append((count["n"] - before) / m.num_agents)
+agents.CongregantAgent.step = orig
+out["sweeps_first_5_calls"] = sweeps
+out["model.steps_after_5_calls"] = int(m.steps)
 
-# 2. Execucao base, 121 pontos (o ponto extra serve para conferir o deslocamento de um passo)
-partes = []
-for s in SEMENTES:
-    df, _ = rodar(s, s, pontos=121)
-    df = df[EST + ["MEMBRESIA"]].copy(); df.insert(0, "t", range(len(df))); df.insert(0, "semente", s)
-    partes.append(df)
-pd.concat(partes, ignore_index=True).to_csv(os.path.join(a.saida, f"base_{a.rotulo}.csv"), index=False)
+# 2. Base run, 121 points (the extra point is used to check the one-step shift)
+parts = []
+for s in SEEDS:
+    df, _ = run(s, s, points=121)
+    df = df[STATES + ["MEMBERSHIP"]].copy(); df.insert(0, "t", range(len(df))); df.insert(0, "seed", s)
+    parts.append(df)
+pd.concat(parts, ignore_index=True).to_csv(os.path.join(a.output, f"base_{a.label}.csv"), index=False)
 
-# 3. Repetibilidade com a semente do modelo fixa e o gerador global variando
-linhas = []
-for s in SEMENTES:
+# 3. Repeatability with the model seed fixed and the global generator varying
+rows = []
+for s in SEEDS:
     for g in range(1001, 1011):
-        df, _ = rodar(s, g)
-        h = hashlib.sha256(df[EST].to_numpy().tobytes()).hexdigest()[:16]
-        linhas.append({"semente_modelo": s, "estado_global": g, "hash_serie": h, **indicadores(df)})
-pd.DataFrame(linhas).to_csv(os.path.join(a.saida, f"repetibilidade_{a.rotulo}.csv"), index=False)
+        df, _ = run(s, g)
+        h = hashlib.sha256(df[STATES].to_numpy().tobytes()).hexdigest()[:16]
+        rows.append({"model_seed": s, "global_state": g, "series_hash": h, **indicators(df)})
+pd.DataFrame(rows).to_csv(os.path.join(a.output, f"repeatability_{a.label}.csv"), index=False)
 
-# 4. Ruido da aptidao do repositorio para um mesmo individuo (parametros padrao, alvo linear do repositorio)
-import calibracao_ga as cg  # noqa: E402
+# 4. Noise of the repository fitness for one individual (default parameters, linear target of the repository)
+import ga_calibration as cg  # noqa: E402
 fit = []
 for g in range(2001, 2031):
     random.seed(g); np.random.seed(g)
-    fit.append(float(cg.avaliar_fitness([0.05, 12, 3, 0.05, 0.01])[0]))
-pd.DataFrame({"estado_global": range(2001, 2031), "aptidao_rmse": fit}).to_csv(
-    os.path.join(a.saida, f"aptidao_{a.rotulo}.csv"), index=False)
+    fit.append(float(cg.evaluate_fitness([0.05, 12, 3, 0.05, 0.01])[0]))
+pd.DataFrame({"global_state": range(2001, 2031), "fitness_rmse": fit}).to_csv(
+    os.path.join(a.output, f"fitness_{a.label}.csv"), index=False)
 
-# 5. Testes de verificacao
-testes = {}
-def registrar(nome, passou, detalhe):
-    testes[nome] = {"passou": bool(passou), "detalhe": detalhe}
+# 5. Verification tests
+tests = {}
+def record(name, passed, detail):
+    tests[name] = {"passed": bool(passed), "detail": detail}
 
-df, m = rodar(1, 1)
-tot = df[EST].sum(axis=1)
-registrar("T1_conservacao_da_populacao", (tot == m.num_agentes).all(), f"soma minima {int(tot.min())}, maxima {int(tot.max())}")
-registrar("T2_uma_varredura_por_chamada_de_step", all(v == 1.0 for v in varr), f"varreduras nas 5 primeiras chamadas: {varr}")
-registrar("T3_contador_de_passos_igual_ao_numero_de_chamadas", out["model.steps_apos_5_chamadas"] == 5,
-          f"model.steps = {out['model.steps_apos_5_chamadas']} apos 5 chamadas")
-d1, _ = rodar(1, 111); d2, _ = rodar(1, 222)
-registrar("T4_semente_do_modelo_repete_a_execucao", d1[EST].equals(d2[EST]),
-          f"pontos diferentes na serie de discipulos: {int((d1.DISCIPULO != d2.DISCIPULO).sum())} de {len(d1)}")
-rastro, _ = rodar_com_rastro(1)
-proib = {("INATIVO", "NAO_CRENTE"), ("INATIVO", "ENTUSIASTA"), ("INATIVO", "DISCIPULO"), ("DISCIPULO", "ENTUSIASTA"),
-         ("DISCIPULO", "NAO_CRENTE"), ("ENTUSIASTA", "NAO_CRENTE")}
+df, m = run(1, 1)
+tot = df[STATES].sum(axis=1)
+record("T1_population_conservation", (tot == m.num_agents).all(), f"minimum sum {int(tot.min())}, maximum {int(tot.max())}")
+record("T2_one_sweep_per_step_call", all(v == 1.0 for v in sweeps), f"sweeps in the first 5 calls: {sweeps}")
+record("T3_step_counter_equals_number_of_calls", out["model.steps_after_5_calls"] == 5,
+          f"model.steps = {out['model.steps_after_5_calls']} after 5 calls")
+d1, _ = run(1, 111); d2, _ = run(1, 222)
+record("T4_model_seed_reproduces_the_run", d1[STATES].equals(d2[STATES]),
+          f"differing points in the disciple series: {int((d1.DISCIPLE != d2.DISCIPLE).sum())} of {len(d1)}")
+trace, _ = run_with_trace(1)
+forbidden = {("INACTIVE", "NON_BELIEVER"), ("INACTIVE", "ENTHUSIAST"), ("INACTIVE", "DISCIPLE"), ("DISCIPLE", "ENTHUSIAST"),
+         ("DISCIPLE", "NON_BELIEVER"), ("ENTHUSIAST", "NON_BELIEVER")}
 obs = {}
-for t in range(1, len(rastro)):
-    mud = rastro[t] != rastro[t - 1]
-    for de, para in zip(rastro[t - 1][mud], rastro[t][mud]):
-        obs[(str(de), str(para))] = obs.get((str(de), str(para)), 0) + 1
-registrar("T5_nenhuma_transicao_proibida", not (set(obs) & proib), {f"{k[0]}->{k[1]}": v for k, v in sorted(obs.items())})
-df, _ = rodar(1, 1, beta=0.0)
-registrar("T6_degenerado_beta_zero_sem_conversao", df.NAO_CRENTE.nunique() == 1, f"nao crentes: de {int(df.NAO_CRENTE.iloc[0])} a {int(df.NAO_CRENTE.iloc[-1])}")
-df, _ = rodar(1, 1, p_saida=0.0)
-registrar("T7_extremo_p_saida_zero_sem_inativos", int(df.INATIVO.max()) == 0, f"maximo de inativos: {int(df.INATIVO.max())}")
-df, _ = rodar(1, 1, proporcao_inicial=0.0)
-registrar("T8_extremo_sem_entusiastas_iniciais_nada_muda", int(df.NAO_CRENTE.min()) == m.num_agentes, f"minimo de nao crentes: {int(df.NAO_CRENTE.min())}")
+for t in range(1, len(trace)):
+    changed = trace[t] != trace[t - 1]
+    for src, dst in zip(trace[t - 1][changed], trace[t][changed]):
+        obs[(str(src), str(dst))] = obs.get((str(src), str(dst)), 0) + 1
+record("T5_no_forbidden_transition", not (set(obs) & forbidden), {f"{k[0]}->{k[1]}": v for k, v in sorted(obs.items())})
+df, _ = run(1, 1, beta=0.0)
+record("T6_degenerate_beta_zero_no_conversion", df.NON_BELIEVER.nunique() == 1, f"non-believers: from {int(df.NON_BELIEVER.iloc[0])} to {int(df.NON_BELIEVER.iloc[-1])}")
+df, _ = run(1, 1, p_exit=0.0)
+record("T7_extreme_p_exit_zero_no_inactive", int(df.INACTIVE.max()) == 0, f"maximum inactive: {int(df.INACTIVE.max())}")
+df, _ = run(1, 1, initial_proportion=0.0)
+record("T8_extreme_no_initial_enthusiasts_nothing_changes", int(df.NON_BELIEVER.min()) == m.num_agents, f"minimum non-believers: {int(df.NON_BELIEVER.min())}")
 TAU = 12
-df, _ = rodar(1, 1, beta=0.0, p_saida=0.0, proporcao_inicial=0.2, tau=TAU)
-primeiro_zero = int((df.ENTUSIASTA == 0).idxmax())
-registrar("T9_entusiasmo_inicial_dura_tau_chamadas", primeiro_zero == TAU,
-          f"tau = {TAU}. Os entusiastas iniciais viram discipulos na coleta {primeiro_zero}")
-df, _ = rodar(1, 1, topologia_rede="estrela")
-registrar("T10_rede_estrela_executa_e_conserva", (df[EST].sum(axis=1) == 1000).all(), "soma dos estados igual a 1000 em todas as coletas")
-out["testes"] = testes
-out["testes_aprovados"] = sum(t["passou"] for t in testes.values())
-out["testes_total"] = len(testes)
+df, _ = run(1, 1, beta=0.0, p_exit=0.0, initial_proportion=0.2, tau=TAU)
+first_zero = int((df.ENTHUSIAST == 0).idxmax())
+record("T9_initial_enthusiasm_lasts_tau_calls", first_zero == TAU,
+          f"tau = {TAU}. The initial enthusiasts become disciples at collection {first_zero}")
+df, _ = run(1, 1, network_topology="star")
+record("T10_star_network_runs_and_conserves", (df[STATES].sum(axis=1) == 1000).all(), "sum of states equal to 1000 in all collections")
+out["tests"] = tests
+out["tests_passed"] = sum(t["passed"] for t in tests.values())
+out["tests_total"] = len(tests)
 
-# 6. Rastreamento: duracao observada do entusiasmo dos convertidos, sem saida (p_saida = 0), tau = 12
+# 6. Tracing: observed duration of the enthusiasm of the converts, without exit (p_exit = 0), tau = 12
 dur = {}
-nc_inativo = 0
-transicoes_total = 0
-for s in SEMENTES:
-    rastro, _ = rodar_com_rastro(s, p_saida=0.0)
-    e = rastro == "ENTUSIASTA"
-    for j in range(rastro.shape[1]):
-        if rastro[0, j] != "NAO_CRENTE" or rastro[-1, j] != "DISCIPULO":
-            continue  # so convertidos durante a execucao que chegaram a discipulo
+nb_inactive = 0
+transitions_total = 0
+for s in SEEDS:
+    trace, _ = run_with_trace(s, p_exit=0.0)
+    e = trace == "ENTHUSIAST"
+    for j in range(trace.shape[1]):
+        if trace[0, j] != "NON_BELIEVER" or trace[-1, j] != "DISCIPLE":
+            continue  # only agents converted during the run that became disciples
         n = int(e[:, j].sum())
         dur[n] = dur.get(n, 0) + 1
-    # com os parametros padrao: transicoes NAO_CRENTE -> INATIVO observadas entre duas coletas
-    rastro2, _ = rodar_com_rastro(s)
-    for t in range(1, len(rastro2)):
-        mud = rastro2[t] != rastro2[t - 1]
-        transicoes_total += int(mud.sum())
-        nc_inativo += int(((rastro2[t - 1] == "NAO_CRENTE") & (rastro2[t] == "INATIVO")).sum())
-out["rastro_duracao_entusiasmo_convertidos_(coletas: agentes)"] = {str(k): v for k, v in sorted(dur.items())}
-out["rastro_transicoes_nao_crente_para_inativo_entre_coletas"] = nc_inativo
-out["rastro_transicoes_observadas_total"] = transicoes_total
+    # with the default parameters: NON_BELIEVER -> INACTIVE transitions observed between two collections
+    trace2, _ = run_with_trace(s)
+    for t in range(1, len(trace2)):
+        changed = trace2[t] != trace2[t - 1]
+        transitions_total += int(changed.sum())
+        nb_inactive += int(((trace2[t - 1] == "NON_BELIEVER") & (trace2[t] == "INACTIVE")).sum())
+out["trace_enthusiasm_duration_of_converts_(collections: agents)"] = {str(k): v for k, v in sorted(dur.items())}
+out["trace_non_believer_to_inactive_transitions_between_collections"] = nb_inactive
+out["trace_observed_transitions_total"] = transitions_total
 
-out["tempo_total_s"] = round(time.perf_counter() - t_ini, 1)
-json.dump(out, open(os.path.join(a.saida, f"variante_{a.rotulo}.json"), "w"), indent=2, ensure_ascii=False)
+out["total_time_s"] = round(time.perf_counter() - t_start, 1)
+json.dump(out, open(os.path.join(a.output, f"variant_{a.label}.json"), "w"), indent=2, ensure_ascii=False)
 print(json.dumps(out, indent=2, ensure_ascii=False))

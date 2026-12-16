@@ -1,120 +1,120 @@
-"""Testes de propriedades do exemplo virus_on_network do Mesa.
+"""Property tests of the virus_on_network example of Mesa.
 
-Correspondencia com os dez testes do EclesiaSim (T1 a T10) indicada em cada teste.
-Nao ha parametro de duracao neste modelo, de modo que T9 nao se aplica.
-V11 foi escrito a partir do historico do repositorio de origem (adendo, item 7).
+The correspondence with the ten EclesiaSim tests (T1 to T10) is given in each test.
+There is no duration parameter in this model, so T9 does not apply.
+V11 was written from the history of the source repository (addendum, item 7).
 """
 import random
 
 import numpy as np
 
-from adaptadores import mesa_virus as ad
+from adapters import mesa_virus as ad
 
-State = ad.agentes_mod.State
-
-
-def rodar(seed_modelo, estado_global, pontos=120, **params):
-    random.seed(estado_global)
-    np.random.seed(estado_global)
-    return ad.simular(params, seed_modelo, pontos=pontos, devolver_modelo=True)
+State = ad.agents_mod.State
 
 
-def test_v01_soma_dos_estados_igual_a_populacao():  # T1
-    df, m = rodar(1, 1)
-    assert (df[ad.ESTADOS].sum(axis=1) == ad.NUM_NODES).all()
+def run(model_seed, global_state, points=120, **params):
+    random.seed(global_state)
+    np.random.seed(global_state)
+    return ad.simulate(params, model_seed, points=points, return_model=True)
 
 
-def test_v02_cada_chamada_de_step_percorre_os_agentes_uma_vez(monkeypatch):  # T2
-    chamadas = {"n": 0}
-    original = ad.agentes_mod.VirusAgent.step
+def test_v01_state_counts_sum_to_population():  # T1
+    df, m = run(1, 1)
+    assert (df[ad.STATES].sum(axis=1) == ad.NUM_NODES).all()
 
-    def contado(self):
-        chamadas["n"] += 1
+
+def test_v02_each_step_call_visits_the_agents_once(monkeypatch):  # T2
+    calls = {"n": 0}
+    original = ad.agents_mod.VirusAgent.step
+
+    def counted(self):
+        calls["n"] += 1
         return original(self)
 
-    monkeypatch.setattr(ad.agentes_mod.VirusAgent, "step", contado)
-    m = ad.construir({}, 1)
+    monkeypatch.setattr(ad.agents_mod.VirusAgent, "step", counted)
+    m = ad.build({}, 1)
     for _ in range(5):
-        antes = chamadas["n"]
+        before = calls["n"]
         m.step()
-        assert chamadas["n"] - antes == ad.NUM_NODES
+        assert calls["n"] - before == ad.NUM_NODES
 
 
-def test_v03_contador_de_passos_e_coletas_iguais_ao_numero_de_chamadas():  # T3
-    m = ad.construir({}, 1)
+def test_v03_step_counter_and_collections_equal_the_number_of_calls():  # T3
+    m = ad.build({}, 1)
     for _ in range(5):
         m.step()
-    # Mesa 3 conta as chamadas em model.steps, e o ramo principal (Mesa 4) em model.time
-    contador = m.steps if hasattr(m, "steps") else m.time
-    assert contador == 5
+    # Mesa 3 counts the calls in model.steps, and the main branch (Mesa 4) in model.time
+    counter = m.steps if hasattr(m, "steps") else m.time
+    assert counter == 5
     assert len(m.datacollector.get_model_vars_dataframe()) == 6
 
 
-def test_v04_seed_do_modelo_repete_a_execucao_com_outro_estado_global():  # T4
+def test_v04_model_seed_reproduces_the_run_with_another_global_state():  # T4
     for s in range(1, 11):
-        d1, _ = rodar(s, 111)
-        d2, _ = rodar(s, 222)
-        assert d1[ad.ESTADOS].equals(d2[ad.ESTADOS]), f"seed {s}"
+        d1, _ = run(s, 111)
+        d2, _ = run(s, 222)
+        assert d1[ad.STATES].equals(d2[ad.STATES]), f"seed {s}"
 
 
-def test_v04b_mesma_seed_e_mesmo_estado_global_repetem_e_seeds_diferentes_diferem():
-    d1, _ = rodar(1, 111)
-    d2, _ = rodar(1, 111)
-    assert d1[ad.ESTADOS].equals(d2[ad.ESTADOS])
-    series = {tuple(rodar(s, 111)[0][ad.SERIE]) for s in range(1, 11)}
+def test_v04b_same_seed_and_same_global_state_reproduce_and_different_seeds_differ():
+    d1, _ = run(1, 111)
+    d2, _ = run(1, 111)
+    assert d1[ad.STATES].equals(d2[ad.STATES])
+    series = {tuple(run(s, 111)[0][ad.SERIES]) for s in range(1, 11)}
     assert len(series) > 1
 
 
-def test_v05_nenhuma_transicao_proibida():  # T5: o resistente e imune e nao muda
-    proibidas = {(State.RESISTANT, State.SUSCEPTIBLE), (State.RESISTANT, State.INFECTED)}
-    observadas = set()
+def test_v05_no_forbidden_transition():  # T5: the resistant agent is immune and does not change
+    forbidden = {(State.RESISTANT, State.SUSCEPTIBLE), (State.RESISTANT, State.INFECTED)}
+    observed = set()
     for s in range(1, 21):
-        m = ad.construir({}, s)
-        anterior = {a.unique_id: a.state for a in m.agents}
+        m = ad.build({}, s)
+        previous = {a.unique_id: a.state for a in m.agents}
         for _ in range(119):
             m.step()
-            atual = {a.unique_id: a.state for a in m.agents}
-            observadas |= {(anterior[i], atual[i]) for i in atual if anterior[i] != atual[i]}
-            anterior = atual
-    assert not (observadas & proibidas)
+            current = {a.unique_id: a.state for a in m.agents}
+            observed |= {(previous[i], current[i]) for i in current if previous[i] != current[i]}
+            previous = current
+    assert not (observed & forbidden)
 
 
-def test_v06_degenerado_sem_transmissao_os_infectados_nao_aumentam():  # T6
+def test_v06_degenerate_no_transmission_infected_do_not_increase():  # T6
     for s in range(1, 11):
-        df, _ = rodar(s, 1, virus_spread_chance=0.0, initial_outbreak_size=3)
+        df, _ = run(s, 1, virus_spread_chance=0.0, initial_outbreak_size=3)
         assert (df.Infected.diff().dropna() <= 0).all()
 
 
-def test_v07_extremo_sem_recuperacao_nao_ha_resistentes_nem_queda_de_infectados():  # T7
+def test_v07_extreme_no_recovery_no_resistant_and_no_drop_in_infected():  # T7
     for s in range(1, 11):
-        df, _ = rodar(s, 1, recovery_chance=0.0)
+        df, _ = run(s, 1, recovery_chance=0.0)
         assert df.Resistant.max() == 0
         assert (df.Infected.diff().dropna() >= 0).all()
 
 
-def test_v08_extremo_sem_surto_inicial_nada_muda():  # T8
-    df, _ = rodar(1, 1, initial_outbreak_size=0)
+def test_v08_extreme_no_initial_outbreak_nothing_changes():  # T8
+    df, _ = run(1, 1, initial_outbreak_size=0)
     assert df.Susceptible.min() == ad.NUM_NODES
 
 
-def test_v09_extremo_sem_ganho_de_resistencia_nao_ha_resistentes():
+def test_v09_extreme_no_resistance_gain_no_resistant():
     for s in range(1, 11):
-        df, _ = rodar(s, 1, gain_resistance_chance=0.0)
+        df, _ = run(s, 1, gain_resistance_chance=0.0)
         assert df.Resistant.max() == 0
 
 
-def test_v10_surto_inicial_tem_o_tamanho_pedido():
+def test_v10_initial_outbreak_has_the_requested_size():
     for k in [1, 3, 5]:
-        df, _ = rodar(1, 1, initial_outbreak_size=k)
+        df, _ = run(1, 1, initial_outbreak_size=k)
         assert df.Infected.iloc[0] == k
 
 
-def test_v11_grau_medio_da_rede_igual_ao_parametro():
-    # escrito a partir do historico do repositorio de origem (adendo, item 7)
-    n, graus = 2000, []
+def test_v11_mean_network_degree_equals_the_parameter():
+    # written from the history of the source repository (addendum, item 7)
+    n, degrees = 2000, []
     for s in range(n):
-        m = ad.construir({}, s)
-        graus.append(np.mean([len(list(c.neighborhood)) for c in m.grid.all_cells]))
-    media, ep = np.mean(graus), np.std(graus, ddof=1) / np.sqrt(n)
-    print(f"grau medio {media:.4f} erro padrao {ep:.4f}")
-    assert abs(media - 3) <= 4 * ep
+        m = ad.build({}, s)
+        degrees.append(np.mean([len(list(c.neighborhood)) for c in m.grid.all_cells]))
+    mean, se = np.mean(degrees), np.std(degrees, ddof=1) / np.sqrt(n)
+    print(f"mean degree {mean:.4f} standard error {se:.4f}")
+    assert abs(mean - 3) <= 4 * se

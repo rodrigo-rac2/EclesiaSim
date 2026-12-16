@@ -1,10 +1,10 @@
-"""Procedimento de calibracao do EclesiaSim, generalizado para outro simulador.
+"""Calibration procedure of EclesiaSim, generalized to another simulator.
 
-O algoritmo e o de eclesiasim/calibracao_ga.py (funcao main_ga), com as mesmas
-constantes e a mesma ordem de sorteios. O que muda por simulador chega pelo
-adaptador: os limites dos genes (BOUNDS), os genes inteiros e a funcao que roda
-uma simulacao. A fixacao dos geradores globais antes de cada avaliacao e a
-avaliacao em paralelo seguem experimentos/scripts/03_calibracao.py.
+The algorithm is the one of eclesiasim/ga_calibration.py (function main_ga), with the same
+constants and the same order of random draws. What changes per simulator comes from the
+adapter: the bounds of the genes (BOUNDS), the integer genes and the function that runs
+one simulation. Fixing the global generators before each evaluation and evaluating in
+parallel follow experiments/scripts/03_calibration.py.
 """
 import math
 import random
@@ -16,41 +16,41 @@ POPULATION_SIZE = 100
 NUM_GENERATIONS = 10
 CXPB = 0.7
 MUTPB = 0.4
-SIMULACAO_SEED = 42
-NUM_REPETICOES = 3
-SEMENTE_AVALIACAO = 42
+SIMULATION_SEED = 42
+NUM_REPLICATES = 3
+EVALUATION_SEED = 42
 
 if not hasattr(creator, "FitnessMin"):
     creator.create("FitnessMin", base.Fitness, weights=(-1.0,))
     creator.create("Individual", list, fitness=creator.FitnessMin)
 
 
-def calcular_rmse(simulado, real):
-    if len(simulado) != len(real):
+def compute_rmse(simulated, real):
+    if len(simulated) != len(real):
         return float("inf")
-    erros_quadrados = [(s - r) ** 2 for s, r in zip(simulado, real)]
-    return math.sqrt(sum(erros_quadrados) / len(erros_quadrados))
+    squared_errors = [(s - r) ** 2 for s, r in zip(simulated, real)]
+    return math.sqrt(sum(squared_errors) / len(squared_errors))
 
 
-def decodificar(ind, ad):
+def decode(ind, ad):
     p = {}
-    for i, (nome, _verd, lo, hi, inteiro) in enumerate(ad.PARAMS):
+    for i, (name, _true, lo, hi, integer) in enumerate(ad.PARAMS):
         v = float(np.clip(ind[i], lo, hi))
-        p[nome] = int(round(v)) if inteiro else v
+        p[name] = int(round(v)) if integer else v
     return p
 
 
-def rodar(ad, params, semente):
-    """Uma simulacao com os geradores globais e o modelo na mesma semente (common.rodar)."""
-    random.seed(semente)
-    np.random.seed(semente)
-    return ad.simular(params, semente)
+def run(ad, params, seed):
+    """One simulation with the global generators and the model on the same seed (common.run)."""
+    random.seed(seed)
+    np.random.seed(seed)
+    return ad.simulate(params, seed)
 
 
-class Calibracao:
-    def __init__(self, ad, alvo):
+class Calibration:
+    def __init__(self, ad, target):
         self.ad = ad
-        self.alvo = np.asarray(alvo, dtype=float)
+        self.target = np.asarray(target, dtype=float)
         tb = base.Toolbox()
         attrs = []
         for i, (_n, _v, lo, hi, _int) in enumerate(ad.PARAMS):
@@ -61,21 +61,21 @@ class Calibracao:
         tb.register("mutate", tools.mutGaussian, mu=0, sigma=1.5, indpb=0.2)
         tb.register("select", tools.selTournament, tournsize=7)
         tb.register("population", tools.initRepeat, list, tb.individual)
-        tb.register("evaluate", self.avaliar)
+        tb.register("evaluate", self.evaluate)
         self.toolbox = tb
 
-    def avaliar_sem_fixar(self, ind):
-        p = decodificar(ind, self.ad)
+    def evaluate_without_fixing(self, ind):
+        p = decode(ind, self.ad)
         rm = []
-        for i in range(NUM_REPETICOES):
-            serie = self.ad.simular(p, SIMULACAO_SEED + i)[self.ad.SERIE].values
-            rm.append(calcular_rmse(serie, self.alvo))
+        for i in range(NUM_REPLICATES):
+            series = self.ad.simulate(p, SIMULATION_SEED + i)[self.ad.SERIES].values
+            rm.append(compute_rmse(series, self.target))
         return (np.mean(rm),)
 
-    def avaliar(self, ind):
-        random.seed(SEMENTE_AVALIACAO)
-        np.random.seed(SEMENTE_AVALIACAO)
-        return self.avaliar_sem_fixar(ind)
+    def evaluate(self, ind):
+        random.seed(EVALUATION_SEED)
+        np.random.seed(EVALUATION_SEED)
+        return self.evaluate_without_fixing(ind)
 
     def main_ga(self):
         toolbox = self.toolbox

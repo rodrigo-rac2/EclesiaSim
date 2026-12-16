@@ -1,24 +1,24 @@
-"""Adaptador: exemplo virus_on_network distribuido com o Mesa.
+"""Adapter: virus_on_network example distributed with Mesa.
 
-O modelo e importado do pacote instalado (Mesa 3.5.4) ou, com MESA_FONTE apontando
-para um clone do repositorio, do ramo principal. Nada e alterado no modelo.
-NUM_NODES vem da variavel de ambiente VIRUS_NUM_NODES (padrao do simulador: 10).
+The model is imported from the installed package (Mesa 3.5.4) or, with MESA_SOURCE pointing
+to a clone of the repository, from the main branch. Nothing is changed in the model.
+NUM_NODES comes from the VIRUS_NUM_NODES environment variable (simulator default: 10).
 """
 import os
 import sys
 
-if os.environ.get("MESA_FONTE"):
-    sys.path.insert(0, os.environ["MESA_FONTE"])
+if os.environ.get("MESA_SOURCE"):
+    sys.path.insert(0, os.environ["MESA_SOURCE"])
 
-from mesa.examples.basic.virus_on_network import agents as agentes_mod  # noqa: E402
-from mesa.examples.basic.virus_on_network import model as modelo_mod  # noqa: E402
+from mesa.examples.basic.virus_on_network import agents as agents_mod  # noqa: E402
+from mesa.examples.basic.virus_on_network import model as model_mod  # noqa: E402
 
 NUM_NODES = int(os.environ.get("VIRUS_NUM_NODES", "10"))
-NOME = "mesa_virus" + ("" if NUM_NODES == 10 else f"_n{NUM_NODES}") + ("_main" if os.environ.get("MESA_FONTE") else "")
-SERIE = "Infected"
-ESTADOS = ["Susceptible", "Infected", "Resistant"]
-PONTOS = 120
-# nome, valor verdadeiro (padrao), limite inferior, limite superior, inteiro
+NAME = "mesa_virus" + ("" if NUM_NODES == 10 else f"_n{NUM_NODES}") + ("_main" if os.environ.get("MESA_SOURCE") else "")
+SERIES = "Infected"
+STATES = ["Susceptible", "Infected", "Resistant"]
+POINTS = 120
+# name, true value (default), lower bound, upper bound, integer
 PARAMS = [
     ("virus_spread_chance", 0.4, 0.0, 1.0, False),
     ("virus_check_frequency", 0.4, 0.0, 1.0, False),
@@ -28,13 +28,13 @@ PARAMS = [
 ]
 
 
-def construir(params=None, semente=None):
-    return modelo_mod.VirusOnNetwork(num_nodes=NUM_NODES, rng=semente, **(params or {}))
+def build(params=None, seed=None):
+    return model_mod.VirusOnNetwork(num_nodes=NUM_NODES, rng=seed, **(params or {}))
 
 
-def simular(params, semente, pontos=PONTOS, devolver_modelo=False):
-    m = construir(params, semente)  # o construtor ja faz a coleta inicial
-    for _ in range(pontos - 1):
-        m.step()  # cada step() ja faz uma coleta
+def simulate(params, seed, points=POINTS, return_model=False):
+    m = build(params, seed)  # the constructor already makes the initial collection
+    for _ in range(points - 1):
+        m.step()  # each step() already makes one collection
     df = m.datacollector.get_model_vars_dataframe().reset_index(drop=True)
-    return (df, m) if devolver_modelo else df
+    return (df, m) if return_model else df

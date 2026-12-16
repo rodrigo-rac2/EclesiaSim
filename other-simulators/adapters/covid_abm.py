@@ -1,8 +1,8 @@
-"""Adaptador: COVID-Agent-Based-Model (M. M. Bailey), com o pacote mesa_SIR 0.0.3.
+"""Adapter: COVID-Agent-Based-Model (M. M. Bailey), with the mesa_SIR 0.0.3 package.
 
-O modelo le os parametros do dicionario model_params.parameters e o construtor nao
-recebe argumentos. O adaptador atualiza o dicionario antes de construir o modelo.
-A subclasse ComSeed so repassa o argumento seed ao mecanismo do Mesa (Model.__new__).
+The model reads the parameters from the model_params.parameters dictionary and the constructor
+takes no arguments. The adapter updates the dictionary before building the model.
+The WithSeed subclass only passes the seed argument on to the Mesa mechanism (Model.__new__).
 """
 import os
 import sys
@@ -12,15 +12,15 @@ from .base import CACHE
 REPO = os.path.join(CACHE, "repos", "covid-abm")
 sys.path.insert(0, REPO)
 
-import agent as agentes_mod  # noqa: E402
-import model as modelo_mod  # noqa: E402
+import agent as agents_mod  # noqa: E402
+import model as model_mod  # noqa: E402
 import model_params  # noqa: E402
 
-PADRAO = dict(model_params.parameters)
-NOME = "covid_abm"
-SERIE = "infected"
-ESTADOS = ["susceptible", "infected", "recovered", "dead"]
-PONTOS = PADRAO["steps"] + 1  # 90 passos, 91 pontos
+DEFAULT = dict(model_params.parameters)
+NAME = "covid_abm"
+SERIES = "infected"
+STATES = ["susceptible", "infected", "recovered", "dead"]
+POINTS = DEFAULT["steps"] + 1  # 90 steps, 91 points
 PARAMS = [
     ("ptrans", 0.25, 0.0, 1.0, False),
     ("I0", 0.01, 0.0, 0.05, False),
@@ -34,21 +34,21 @@ PARAMS = [
 ]
 
 
-class ComSeed(modelo_mod.COVID_model):
+class WithSeed(model_mod.COVID_model):
     def __init__(self, seed=None):
         super().__init__()
 
 
-def construir(params=None, semente=None, com_seed=True):
+def build(params=None, seed=None, with_seed=True):
     model_params.parameters.clear()
-    model_params.parameters.update(PADRAO)
+    model_params.parameters.update(DEFAULT)
     model_params.parameters.update(params or {})
-    return ComSeed(seed=semente) if com_seed else modelo_mod.COVID_model()
+    return WithSeed(seed=seed) if with_seed else model_mod.COVID_model()
 
 
-def simular(params, semente, pontos=PONTOS, devolver_modelo=False, com_seed=True):
-    m = construir(params, semente, com_seed)  # o construtor ja faz a coleta inicial
-    for _ in range(pontos - 1):
-        m.step()  # cada step() ja faz uma coleta
+def simulate(params, seed, points=POINTS, return_model=False, with_seed=True):
+    m = build(params, seed, with_seed)  # the constructor already makes the initial collection
+    for _ in range(points - 1):
+        m.step()  # each step() already makes one collection
     df = m.datacollector.get_model_vars_dataframe().reset_index(drop=True)
-    return (df, m) if devolver_modelo else df
+    return (df, m) if return_model else df

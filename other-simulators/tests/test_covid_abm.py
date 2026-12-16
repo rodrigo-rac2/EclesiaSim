@@ -1,130 +1,130 @@
-"""Testes de propriedades do COVID-Agent-Based-Model (Bailey) com mesa_SIR 0.0.3.
+"""Property tests of COVID-Agent-Based-Model (Bailey) with mesa_SIR 0.0.3.
 
-Correspondencia com os dez testes do EclesiaSim (T1 a T10) indicada em cada teste.
-Os testes usam a subclasse ComSeed do adaptador e fixam os geradores globais, porque
-o simulador sorteia com os geradores globais random e numpy.
+The correspondence with the ten EclesiaSim tests (T1 to T10) is given in each test.
+The tests use the WithSeed subclass of the adapter and fix the global generators, because
+the simulator draws with the global generators random and numpy.
 """
 import random
 
 import numpy as np
 
-from adaptadores import covid_abm as ad
+from adapters import covid_abm as ad
 
-POP = ad.PADRAO["population"]
-
-
-def rodar(seed_modelo, estado_global, pontos=ad.PONTOS, com_seed=True, **params):
-    random.seed(estado_global)
-    np.random.seed(estado_global)
-    return ad.simular(params, seed_modelo, pontos=pontos, devolver_modelo=True, com_seed=com_seed)
+POP = ad.DEFAULT["population"]
 
 
-def test_c01_soma_dos_estados_igual_a_populacao():  # T1
-    df, m = rodar(1, 1)
-    assert (df[ad.ESTADOS].sum(axis=1) == POP).all()
+def run(model_seed, global_state, points=ad.POINTS, with_seed=True, **params):
+    random.seed(global_state)
+    np.random.seed(global_state)
+    return ad.simulate(params, model_seed, points=points, return_model=True, with_seed=with_seed)
 
 
-def test_c01b_soma_dos_estados_igual_a_populacao_com_reinfeccao():  # T1, com reinfection_rate > 0
-    df, m = rodar(1, 1, reinfection_rate=0.5)
-    assert (df[ad.ESTADOS].sum(axis=1) == POP).all()
+def test_c01_state_counts_sum_to_population():  # T1
+    df, m = run(1, 1)
+    assert (df[ad.STATES].sum(axis=1) == POP).all()
 
 
-def test_c02_cada_chamada_de_step_percorre_os_agentes_vivos_uma_vez(monkeypatch):  # T2
-    chamadas = {"n": 0}
-    original = ad.agentes_mod.human.step
+def test_c01b_state_counts_sum_to_population_with_reinfection():  # T1, with reinfection_rate > 0
+    df, m = run(1, 1, reinfection_rate=0.5)
+    assert (df[ad.STATES].sum(axis=1) == POP).all()
 
-    def contado(self):
-        chamadas["n"] += 1
+
+def test_c02_each_step_call_visits_the_living_agents_once(monkeypatch):  # T2
+    calls = {"n": 0}
+    original = ad.agents_mod.human.step
+
+    def counted(self):
+        calls["n"] += 1
         return original(self)
 
-    monkeypatch.setattr(ad.agentes_mod.human, "step", contado)
+    monkeypatch.setattr(ad.agents_mod.human, "step", counted)
     random.seed(1); np.random.seed(1)
-    m = ad.construir({}, 1)
+    m = ad.build({}, 1)
     for _ in range(10):
-        vivos = m.schedule.get_agent_count()
-        antes = chamadas["n"]
+        alive = m.schedule.get_agent_count()
+        before = calls["n"]
         m.step()
-        assert chamadas["n"] - antes == vivos
+        assert calls["n"] - before == alive
 
 
-def test_c03_contador_de_passos_e_coletas_iguais_ao_numero_de_chamadas():  # T3
+def test_c03_step_counter_and_collections_equal_the_number_of_calls():  # T3
     random.seed(1); np.random.seed(1)
-    m = ad.construir({}, 1)
+    m = ad.build({}, 1)
     for _ in range(5):
         m.step()
     assert m.schedule.steps == 5
     assert len(m.datacollector.get_model_vars_dataframe()) == 6
 
 
-def test_c04_seed_do_modelo_repete_a_execucao_com_outro_estado_global():  # T4
-    d1, _ = rodar(1, 111)
-    d2, _ = rodar(1, 222)
-    assert d1[ad.ESTADOS].equals(d2[ad.ESTADOS])
+def test_c04_model_seed_reproduces_the_run_with_another_global_state():  # T4
+    d1, _ = run(1, 111)
+    d2, _ = run(1, 222)
+    assert d1[ad.STATES].equals(d2[ad.STATES])
 
 
-def test_c04b_mesma_seed_e_mesmo_estado_global_repetem():
-    d1, _ = rodar(1, 111)
-    d2, _ = rodar(1, 111)
-    assert d1[ad.ESTADOS].equals(d2[ad.ESTADOS])
+def test_c04b_same_seed_and_same_global_state_reproduce():
+    d1, _ = run(1, 111)
+    d2, _ = run(1, 111)
+    assert d1[ad.STATES].equals(d2[ad.STATES])
 
 
-def test_c04c_sem_a_subclasse_o_estado_global_repete_a_execucao():
-    # uso documentado: COVID_model() sem argumentos, com os geradores globais fixados
-    d1, _ = rodar(None, 111, com_seed=False)
-    d2, _ = rodar(None, 111, com_seed=False)
-    assert d1[ad.ESTADOS].equals(d2[ad.ESTADOS])
+def test_c04c_without_the_subclass_the_global_state_reproduces_the_run():
+    # documented use: COVID_model() without arguments, with the global generators fixed
+    d1, _ = run(None, 111, with_seed=False)
+    d2, _ = run(None, 111, with_seed=False)
+    assert d1[ad.STATES].equals(d2[ad.STATES])
 
 
-def test_c05_nenhuma_transicao_proibida():  # T5: morto nao volta, e recuperado nao se infecta com reinfection_rate = 0
+def test_c05_no_forbidden_transition():  # T5: the dead do not return, and the recovered are not infected with reinfection_rate = 0
     random.seed(1); np.random.seed(1)
-    m = ad.construir({}, 1)
-    todos = list(m.schedule.agents)
-    foi_recuperado = set()
-    vivos_antes = m.schedule.get_agent_count()
+    m = ad.build({}, 1)
+    everyone = list(m.schedule.agents)
+    was_recovered = set()
+    alive_before = m.schedule.get_agent_count()
     for _ in range(90):
         m.step()
-        assert m.schedule.get_agent_count() <= vivos_antes
-        vivos_antes = m.schedule.get_agent_count()
-        for a in todos:
-            if a.unique_id in foi_recuperado:
+        assert m.schedule.get_agent_count() <= alive_before
+        alive_before = m.schedule.get_agent_count()
+        for a in everyone:
+            if a.unique_id in was_recovered:
                 assert not a.infected
             if a.recovered:
-                foi_recuperado.add(a.unique_id)
+                was_recovered.add(a.unique_id)
 
 
-def test_c06_degenerado_sem_transmissao_os_suscetiveis_nao_mudam():  # T6
-    df, _ = rodar(1, 1, ptrans=0.0)
+def test_c06_degenerate_no_transmission_susceptibles_do_not_change():  # T6
+    df, _ = run(1, 1, ptrans=0.0)
     assert df.susceptible.nunique() == 1
 
 
-def test_c07_extremo_sem_letalidade_nao_ha_mortos():  # T7
-    df, _ = rodar(1, 1, death_rate=0.0)
+def test_c07_extreme_no_lethality_no_dead():  # T7
+    df, _ = run(1, 1, death_rate=0.0)
     assert df.dead.max() == 0
 
 
-def test_c08_extremo_sem_infectados_iniciais_nada_muda():  # T8
-    df, _ = rodar(1, 1, I0=0.0)
+def test_c08_extreme_no_initial_infected_nothing_changes():  # T8
+    df, _ = run(1, 1, I0=0.0)
     assert df.susceptible.min() == POP
 
 
-def test_c09_infeccao_inicial_dura_recovery_days_passos():  # T9
-    dias = 21
-    df, _ = rodar(1, 1, ptrans=0.0, death_rate=0.0, I0=0.2, recovery_days=dias, recovery_sd=0)
-    assert int((df.infected == 0).idxmax()) == dias
+def test_c09_initial_infection_lasts_recovery_days_steps():  # T9
+    days = 21
+    df, _ = run(1, 1, ptrans=0.0, death_rate=0.0, I0=0.2, recovery_days=days, recovery_sd=0)
+    assert int((df.infected == 0).idxmax()) == days
 
 
-def test_c10_proporcao_de_mortos_igual_a_death_rate():
-    # README: death_rate = probabilidade de morrer depois de infectado, entre progression_period e recovery_days
-    taxa = ad.PADRAO["death_rate"]
-    df, _ = rodar(1, 1, ptrans=0.0, I0=1.0, severe=1.0)
-    mortos = df.dead.iloc[-1] / POP
-    ep = (taxa * (1 - taxa) / POP) ** 0.5
-    print(f"proporcao de mortos {mortos:.4f}, documentada {taxa}, erro padrao {ep:.4f}")
-    assert abs(mortos - taxa) <= 4 * ep
+def test_c10_proportion_of_dead_equals_death_rate():
+    # README: death_rate = probability of dying after being infected, between progression_period and recovery_days
+    rate = ad.DEFAULT["death_rate"]
+    df, _ = run(1, 1, ptrans=0.0, I0=1.0, severe=1.0)
+    dead = df.dead.iloc[-1] / POP
+    se = (rate * (1 - rate) / POP) ** 0.5
+    print(f"proportion of dead {dead:.4f}, documented {rate}, standard error {se:.4f}")
+    assert abs(dead - rate) <= 4 * se
 
 
-def test_c11_proporcao_inicial_de_infectados_igual_a_I0():
+def test_c11_initial_proportion_of_infected_equals_I0():
     i0 = 0.1
-    df, _ = rodar(1, 1, I0=i0)
-    ep = (i0 * (1 - i0) / POP) ** 0.5
-    assert abs(df.infected.iloc[0] / POP - i0) <= 4 * ep
+    df, _ = run(1, 1, I0=i0)
+    se = (i0 * (1 - i0) / POP) ** 0.5
+    assert abs(df.infected.iloc[0] / POP - i0) <= 4 * se

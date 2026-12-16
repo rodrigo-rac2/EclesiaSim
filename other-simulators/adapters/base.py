@@ -1,8 +1,8 @@
-"""Localizacao da pasta de cache, onde fica o codigo de terceiros (fora do repositorio)."""
+"""Location of the cache folder, where the third-party code stays (outside the repository)."""
 import os
 
-CACHE = os.environ.get("ECLESIASIM_CACHE", os.path.expanduser("~/eclesiasim-outros-simuladores"))
+CACHE = os.environ.get("ECLESIASIM_CACHE", os.path.expanduser("~/eclesiasim-other-simulators"))
 
 
-def parar():
-    return os.path.exists(os.path.join(CACHE, "PARAR"))
+def stop_requested():
+    return os.path.exists(os.path.join(CACHE, "STOP"))

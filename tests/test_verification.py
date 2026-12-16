@@ -1,101 +1,101 @@
-"""Dez testes de verificacao do EclesiaSim.
+"""Ten verification tests of EclesiaSim.
 
-Os testes conferem propriedades da execucao, e nao valores esperados de saida.
-Cada simulacao segue o protocolo da calibracao: uma coleta inicial e 119 chamadas
-de step(), cada uma seguida de uma coleta.
+The tests check properties of the run, not expected output values.
+Each simulation follows the calibration protocol: one initial collection and 119 calls
+to step(), each followed by one collection.
 """
 import random
 
 import numpy as np
 
-import agentes
-import modelo as mod
+import agents
+import model as mod
 
-ESTADOS = ["NAO_CRENTE", "ENTUSIASTA", "DISCIPULO", "INATIVO"]
+STATES = ["NON_BELIEVER", "ENTHUSIAST", "DISCIPLE", "INACTIVE"]
 
 
-def rodar(seed_modelo, estado_global, pontos=120, **params):
-    random.seed(estado_global)
-    np.random.seed(estado_global)
-    m = mod.EclesiaSimModel(seed=seed_modelo, **params)
+def run(model_seed, global_state, points=120, **params):
+    random.seed(global_state)
+    np.random.seed(global_state)
+    m = mod.EclesiaSimModel(seed=model_seed, **params)
     m.datacollector.collect(m)
-    for _ in range(pontos - 1):
+    for _ in range(points - 1):
         m.step()
         m.datacollector.collect(m)
     return m.datacollector.get_model_vars_dataframe().reset_index(drop=True), m
 
 
-def test_t01_soma_dos_estados_igual_a_populacao():
-    df, m = rodar(1, 1)
-    assert (df[ESTADOS].sum(axis=1) == m.num_agentes).all()
+def test_t01_state_counts_sum_to_population():
+    df, m = run(1, 1)
+    assert (df[STATES].sum(axis=1) == m.num_agents).all()
 
 
-def test_t02_cada_chamada_de_step_percorre_os_agentes_uma_vez(monkeypatch):
-    chamadas = {"n": 0}
-    original = agentes.FielAgent.step
+def test_t02_each_step_call_visits_the_agents_once(monkeypatch):
+    calls = {"n": 0}
+    original = agents.CongregantAgent.step
 
-    def contado(self):
-        chamadas["n"] += 1
+    def counted(self):
+        calls["n"] += 1
         return original(self)
 
-    monkeypatch.setattr(agentes.FielAgent, "step", contado)
+    monkeypatch.setattr(agents.CongregantAgent, "step", counted)
     m = mod.EclesiaSimModel(seed=1)
     for _ in range(5):
-        antes = chamadas["n"]
+        before = calls["n"]
         m.step()
-        assert chamadas["n"] - antes == m.num_agentes
+        assert calls["n"] - before == m.num_agents
 
 
-def test_t03_contador_de_passos_igual_ao_numero_de_chamadas():
+def test_t03_step_counter_equals_the_number_of_calls():
     m = mod.EclesiaSimModel(seed=1)
     for _ in range(5):
         m.step()
     assert m.steps == 5
 
 
-def test_t04_seed_do_modelo_repete_a_execucao_com_outro_estado_global():
-    d1, _ = rodar(1, 111)
-    d2, _ = rodar(1, 222)
-    assert d1[ESTADOS].equals(d2[ESTADOS])
+def test_t04_model_seed_reproduces_the_run_with_another_global_state():
+    d1, _ = run(1, 111)
+    d2, _ = run(1, 222)
+    assert d1[STATES].equals(d2[STATES])
 
 
-def test_t05_nenhuma_transicao_proibida():
-    proibidas = {
-        ("INATIVO", "NAO_CRENTE"), ("INATIVO", "ENTUSIASTA"), ("INATIVO", "DISCIPULO"),
-        ("DISCIPULO", "ENTUSIASTA"), ("DISCIPULO", "NAO_CRENTE"), ("ENTUSIASTA", "NAO_CRENTE"),
+def test_t05_no_forbidden_transition():
+    forbidden = {
+        ("INACTIVE", "NON_BELIEVER"), ("INACTIVE", "ENTHUSIAST"), ("INACTIVE", "DISCIPLE"),
+        ("DISCIPLE", "ENTHUSIAST"), ("DISCIPLE", "NON_BELIEVER"), ("ENTHUSIAST", "NON_BELIEVER"),
     }
     m = mod.EclesiaSimModel(seed=1)
-    anterior = [a.estado for a in m.fiel_agents]
-    observadas = set()
+    previous = [a.state for a in m.congregant_agents]
+    observed = set()
     for _ in range(119):
         m.step()
-        atual = [a.estado for a in m.fiel_agents]
-        observadas |= {(de, para) for de, para in zip(anterior, atual) if de != para}
-        anterior = atual
-    assert not (observadas & proibidas)
+        current = [a.state for a in m.congregant_agents]
+        observed |= {(src, dst) for src, dst in zip(previous, current) if src != dst}
+        previous = current
+    assert not (observed & forbidden)
 
 
-def test_t06_degenerado_sem_conversao_os_nao_crentes_nao_mudam():
-    df, _ = rodar(1, 1, beta=0.0)
-    assert df.NAO_CRENTE.nunique() == 1
+def test_t06_degenerate_no_conversion_non_believers_do_not_change():
+    df, _ = run(1, 1, beta=0.0)
+    assert df.NON_BELIEVER.nunique() == 1
 
 
-def test_t07_extremo_sem_saida_nao_ha_inativos():
-    df, _ = rodar(1, 1, p_saida=0.0)
-    assert df.INATIVO.max() == 0
+def test_t07_extreme_no_exit_no_inactive():
+    df, _ = run(1, 1, p_exit=0.0)
+    assert df.INACTIVE.max() == 0
 
 
-def test_t08_extremo_sem_entusiastas_iniciais_nada_muda():
-    df, m = rodar(1, 1, proporcao_inicial=0.0)
-    assert df.NAO_CRENTE.min() == m.num_agentes
+def test_t08_extreme_no_initial_enthusiasts_nothing_changes():
+    df, m = run(1, 1, initial_proportion=0.0)
+    assert df.NON_BELIEVER.min() == m.num_agents
 
 
-def test_t09_entusiasmo_inicial_dura_tau_chamadas():
+def test_t09_initial_enthusiasm_lasts_tau_calls():
     tau = 12
-    df, _ = rodar(1, 1, beta=0.0, p_saida=0.0, proporcao_inicial=0.2, tau=tau)
-    assert int((df.ENTUSIASTA == 0).idxmax()) == tau
+    df, _ = run(1, 1, beta=0.0, p_exit=0.0, initial_proportion=0.2, tau=tau)
+    assert int((df.ENTHUSIAST == 0).idxmax()) == tau
 
 
-def test_t10_rede_em_estrela_executa_e_conserva_a_populacao():
-    df, m = rodar(1, 1, topologia_rede="estrela")
-    assert (df[ESTADOS].sum(axis=1) == m.num_agentes).all()
+def test_t10_star_network_runs_and_conserves_the_population():
+    df, m = run(1, 1, network_topology="star")
+    assert (df[STATES].sum(axis=1) == m.num_agents).all()

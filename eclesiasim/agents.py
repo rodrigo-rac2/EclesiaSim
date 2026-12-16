@@ -1,61 +1,61 @@
 from mesa import Agent
 
-NAO_CRENTE = "NAO_CRENTE"
-ENTUSIASTA = "ENTUSIASTA"
-DISCIPULO = "DISCIPULO"
-INATIVO = "INATIVO"
+NON_BELIEVER = "NON_BELIEVER"
+ENTHUSIAST = "ENTHUSIAST"
+DISCIPLE = "DISCIPLE"
+INACTIVE = "INACTIVE"
 
 
-class FielAgent(Agent):
-    def __init__(self, unique_id, model, estado_inicial):
+class CongregantAgent(Agent):
+    def __init__(self, unique_id, model, initial_state):
         super().__init__(model)
         self.unique_id = unique_id
         self.model = model
-        self.estado = estado_inicial
+        self.state = initial_state
 
-        if self.estado == ENTUSIASTA:
-            self.tempo_entusiasta = 0
+        if self.state == ENTHUSIAST:
+            self.enthusiast_time = 0
         else:
-            self.tempo_entusiasta = -1
+            self.enthusiast_time = -1
 
-        self.grau_conexao = 0
+        self.connection_degree = 0
 
-    def atualizar_isolamento(self):
+    def update_isolation(self):
         if self.model.G.has_node(self.unique_id):
-            self.grau_conexao = self.model.G.degree(self.unique_id)
+            self.connection_degree = self.model.G.degree(self.unique_id)
         else:
-            self.grau_conexao = 0
+            self.connection_degree = 0
 
     def step(self):
-        self.atualizar_isolamento()
+        self.update_isolation()
 
-        if self.estado in [ENTUSIASTA, DISCIPULO]:
-            if self.random.random() < self.model.p_saida:
-                self.estado = INATIVO
-                self.tempo_entusiasta = -1
+        if self.state in [ENTHUSIAST, DISCIPLE]:
+            if self.random.random() < self.model.p_exit:
+                self.state = INACTIVE
+                self.enthusiast_time = -1
                 return
 
-        if self.estado in [ENTUSIASTA, DISCIPULO]:
-            if self.grau_conexao <= self.model.delta:
-                if self.random.random() < self.model.p_saida:
-                    self.estado = INATIVO
-                    self.tempo_entusiasta = -1
+        if self.state in [ENTHUSIAST, DISCIPLE]:
+            if self.connection_degree <= self.model.delta:
+                if self.random.random() < self.model.p_exit:
+                    self.state = INACTIVE
+                    self.enthusiast_time = -1
                     return
 
-        if self.estado == ENTUSIASTA:
-            self.tempo_entusiasta += 1
-            if self.tempo_entusiasta >= self.model.tau:
-                self.estado = DISCIPULO
-                self.tempo_entusiasta = -1
+        if self.state == ENTHUSIAST:
+            self.enthusiast_time += 1
+            if self.enthusiast_time >= self.model.tau:
+                self.state = DISCIPLE
+                self.enthusiast_time = -1
 
-        if self.estado == ENTUSIASTA:
-            vizinhos_ids = list(self.model.G.neighbors(self.unique_id))
-            for vizinho_id in vizinhos_ids:
-                if vizinho_id < len(self.model.fiel_agents):
-                    vizinho = self.model.fiel_agents[vizinho_id]
+        if self.state == ENTHUSIAST:
+            neighbor_ids = list(self.model.G.neighbors(self.unique_id))
+            for neighbor_id in neighbor_ids:
+                if neighbor_id < len(self.model.congregant_agents):
+                    neighbor = self.model.congregant_agents[neighbor_id]
                 else:
-                    vizinho = None
-                if vizinho and vizinho.estado == NAO_CRENTE:
+                    neighbor = None
+                if neighbor and neighbor.state == NON_BELIEVER:
                     if self.random.random() < self.model.beta:
-                        vizinho.estado = ENTUSIASTA
-                        vizinho.tempo_entusiasta = 0
+                        neighbor.state = ENTHUSIAST
+                        neighbor.enthusiast_time = 0

@@ -1,7 +1,7 @@
-"""Funcoes comuns aos experimentos do EclesiaSim.
+"""Functions shared by the EclesiaSim experiments.
 
-O caminho da pasta que contem agentes.py e modelo.py chega por argumento.
-O codigo do repositorio e importado sem alteracao.
+The path of the folder that holds agents.py and model.py comes as an argument.
+The repository code is imported without changes.
 """
 import random
 import sys
@@ -9,27 +9,27 @@ import sys
 import numpy as np
 
 
-def importar_modelo(caminho_codigo):
-    if caminho_codigo not in sys.path:
-        sys.path.insert(0, caminho_codigo)
-    import modelo  # noqa: E402
-    return modelo
+def import_model(code_path):
+    if code_path not in sys.path:
+        sys.path.insert(0, code_path)
+    import model  # noqa: E402
+    return model
 
 
-def rodar(modelo_mod, semente, num_passos=120, **params):
-    """Roda uma simulacao com o mesmo protocolo de calibracao_ga.py.
+def run(model_mod, seed, num_steps=120, **params):
+    """Run one simulation with the same protocol as ga_calibration.py.
 
-    Protocolo: coleta inicial, depois (num_passos - 1) vezes step() + coleta.
-    A semente tambem e aplicada aos geradores globais (random e numpy),
-    porque modelo.py gera a rede com networkx sem passar a semente do modelo.
+    Protocol: initial collection, then (num_steps - 1) times step() + collection.
+    The seed is also applied to the global generators (random and numpy),
+    because model.py builds the network with networkx without passing the model seed.
     """
-    random.seed(semente)
-    np.random.seed(semente)
-    m = modelo_mod.EclesiaSimModel(seed=semente, **params)
+    random.seed(seed)
+    np.random.seed(seed)
+    m = model_mod.EclesiaSimModel(seed=seed, **params)
     m.datacollector.collect(m)
-    for _ in range(num_passos - 1):
+    for _ in range(num_steps - 1):
         m.step()
         m.datacollector.collect(m)
     df = m.datacollector.get_model_vars_dataframe()
-    df["MEMBRESIA"] = df["ENTUSIASTA"] + df["DISCIPULO"]
+    df["MEMBERSHIP"] = df["ENTHUSIAST"] + df["DISCIPLE"]
     return df, m

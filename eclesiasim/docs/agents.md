@@ -1,19 +1,19 @@
-# Definição dos agentes (`agentes.py`)
-Este documento está diretamente relacionado com a criação/funcionamento dos agentes.
+# Definition of the agents (`agents.py`)
+This document is directly related to the creation and the behaviour of the agents.
 
-## 📌Principais atribuições
+## 📌Main responsibilities
 
-### 1. Criação dos agentes
-Define como um agente é criado e também seu estado inicial (**Não crente**, **Entusiasta**, **Discípulo** e **Inativo**).
+### 1. Creation of the agents
+Defines how an agent is created and also its initial state (**Non-believer**, **Enthusiast**, **Disciple** and **Inactive**).
 
-### 2. Comportamento
-Regras de como um agente interage com outros agentes ou interage com o ambiente.
+### 2. Behaviour
+Rules for how an agent interacts with other agents or with the environment.
 
-### 3. Atributos
-Características que alteram a "personalidade" do agente, tais como:
-* **Probabilidade de conversão**
-* **Conexão com outros agentes**
+### 3. Attributes
+Characteristics that change the "personality" of the agent, such as:
+* **Probability of conversion**
+* **Connection with other agents**
 
 ---
-## 🔗 Integração
-Os agentes sao instanciados e gerenciados pelo arquivo de modelo (modelo.py). É o modelo que coordena o ciclo de vida e a atualização dos estados de cada agente a cada iteração.
+## 🔗 Integration
+The agents are instantiated and managed by the model file (model.py). The model coordinates the life cycle and the update of the states of each agent at each iteration.

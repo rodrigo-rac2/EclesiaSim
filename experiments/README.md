@@ -1,76 +1,83 @@
-# Experimentos do EclesiaSim
+# EclesiaSim experiments
 
-Esta pasta reúne os programas, as correções e os dados das simulações do EclesiaSim. Todos os dados são saídas de simulação e não envolvem pessoas.
+This folder gathers the programs, the corrections and the simulation data of EclesiaSim. All the data are simulation outputs and involve no people.
 
-## Versões do código
+## Versions of the code
 
-- Versão original: marca `versao-original` (commit `1d8fb91`).
-- Versão corrigida: ramo `main`. As duas correções estão em `verificacao/correcoes/`.
+- Original version: tag `original-version` (commit `1d8fb91`). The older tag `versao-original` points to the same commit.
+- Corrected version: branch `main`. The two corrections are in `verification/corrections/`.
 
-## Ambiente
+The original version keeps its Portuguese names. The programs of this folder call the model by its English names, so the original code goes through `tools/translate_model_source.py` before they run on it. The tool changes only names, messages and comments.
 
-Python 3.13.12, Mesa 3.1.2, NetworkX 2.8.8, DEAP 1.4.3, pandas 2.3.3 e NumPy 2.3.3. A lista completa está em `versoes-pip-freeze.txt`.
+## Environment
+
+Python 3.13.12, Mesa 3.1.2, NetworkX 2.8.8, DEAP 1.4.3, pandas 2.3.3 and NumPy 2.3.3. The complete list is in `pip-freeze-versions.txt`.
 
 ```bash
 python3.13 -m venv venv
-venv/bin/pip install -r experimentos/scripts/requirements-utf8.txt pytest
+venv/bin/pip install -r experiments/scripts/requirements-utf8.txt pytest
 ```
 
-## Testes de verificação
+## Verification tests
 
 ```bash
 venv/bin/python -m pytest tests
 ```
 
-A versão corrigida é aprovada nos dez testes. A versão original é aprovada em seis e falha nos testes 2, 3, 4 e 9.
+The corrected version passes the ten tests. The original version passes six and fails tests 2, 3, 4 and 9.
 
-## Como repetir os experimentos
+## How to repeat the experiments
 
-Os experimentos de `resultados/` foram feitos com a versão original. Para repeti-los, o código original é copiado para uma pasta à parte.
+The experiments of `results/` were made with the original version. To repeat them, the original code is copied to a separate folder and written with the English names.
 
 ```bash
-git worktree add ../eclesiasim-original versao-original
-cd experimentos/scripts
-COD=../../../eclesiasim-original/eclesiasim
-OUT=../resultados
-python 00_verificacao.py   --codigo $COD --saida $OUT/00_verificacao.json
-python 01_base.py          --codigo $COD --saida $OUT
-python 02_sensibilidade.py --codigo $COD --saida $OUT
-python 03_calibracao.py    --codigo $COD --saida $OUT --alvo linear
-python 03_calibracao.py    --codigo $COD --saida $OUT --alvo sintetico --resumo-base $OUT/01_base_resumo_por_passo.csv
-python 04_piso_ruido.py    --codigo $COD --resumo-base $OUT/01_base_resumo_por_passo.csv --saida $OUT/04_piso_ruido.json
+git worktree add ../eclesiasim-original original-version
+python tools/translate_model_source.py ../eclesiasim-original/eclesiasim ../eclesiasim-original-en/eclesiasim
+cd experiments/scripts
+COD=../../../eclesiasim-original-en/eclesiasim
+OUT=../results
+python 00_verification.py --code $COD --output $OUT/00_verification.json
+python 01_base.py         --code $COD --output $OUT
+python 02_sensitivity.py  --code $COD --output $OUT
+python 03_calibration.py  --code $COD --output $OUT --target linear
+python 03_calibration.py  --code $COD --output $OUT --target synthetic --base-summary $OUT/01_base_summary_by_step.csv
+python 04_noise_floor.py  --code $COD --base-summary $OUT/01_base_summary_by_step.csv --output $OUT/04_noise_floor.json
 ```
 
-A comparação entre as variantes do código fica em `verificacao/`.
+The comparison between the variants of the code is in `verification/`.
 
 ```bash
-cd experimentos/verificacao
-sh scripts/00_montar_variantes.sh ../../../eclesiasim-original variantes
+cd experiments/verification
+sh scripts/00_build_variants.sh ../../../eclesiasim-original-en variants
 cd scripts
 for V in O P S PS PSA; do
-  python 10_executar_variante.py --codigo ../variantes/$V/eclesiasim --rotulo $V --saida ../resultados
+  python 10_run_variant.py --code ../variants/$V/eclesiasim --label $V --output ../results
 done
-python 20_analise.py --resultados ../resultados
+python 20_analysis.py --results ../results
 ```
 
-As variantes são cinco: O (original), P (um passo por chamada), S (*seed* repassada à rede), PS (as duas correções) e PSA (PS com ordem de ativação sorteada).
+There are five variants: O (original), P (one step per call), S (*seed* passed to the network), PS (both corrections) and PSA (PS with a shuffled activation order).
 
-O programa `scripts/06_confere_numeros_do_artigo.py` recalcula, a partir dos arquivos brutos, os números publicados.
+The program `scripts/06_check_paper_numbers.py` recomputes the published numbers from the raw files.
 
 ```bash
-python 06_confere_numeros_do_artigo.py ../resultados ../verificacao/resultados
+python 06_check_paper_numbers.py ../results ../verification/results
 ```
 
-## Arquivos de resultado
+## Result files
 
-| Arquivo | Conteúdo |
+| File | Content |
 |---|---|
-| `resultados/01_base_*` | Execução de referência, 30 *seeds*, 120 pontos |
-| `resultados/02_sensibilidade_*` | Análise de sensibilidade, um parâmetro por vez, 300 simulações |
-| `resultados/03_ga_linear_*` | Calibração contra a reta de 40 a 600 membros |
-| `resultados/03_ga_sintetico_*` e `04_piso_ruido.json` | Recuperação de parâmetros conhecidos |
-| `verificacao/resultados/testes_por_variante.csv` | Resultado dos dez testes em cada variante |
-| `verificacao/resultados/base_*`, `repetibilidade_*` e `aptidao_*` | Séries, repetibilidade e função de aptidão em cada variante |
-| `verificacao/resultados/resumo_comparacoes.json` | Comparações entre as variantes |
+| `results/01_base_*` | Reference run, 30 *seeds*, 120 points |
+| `results/02_sensitivity_*` | Sensitivity analysis, one parameter at a time, 300 simulations |
+| `results/03_ga_linear_*` | Calibration against the straight line from 40 to 600 members |
+| `results/03_ga_synthetic_*` and `04_noise_floor.json` | Recovery of known parameters |
+| `verification/results/tests_by_variant.csv` | Result of the ten tests in each variant |
+| `verification/results/base_*`, `repeatability_*` and `fitness_*` | Series, repeatability and fitness function in each variant |
+| `verification/results/comparison_summary.json` | Comparisons between the variants |
 
-Nos arquivos, a coluna `semente` guarda a *seed* da simulação.
+In the files, the column `seed` holds the *seed* of the simulation.
+
+## Translation of the stored results
+
+The files of `results/` and `verification/results/` were produced before the repository was translated. No simulation was run again. `tools/convert_results.py` replaced the Portuguese names of files, columns, keys and text values, and every number kept the exact characters it had. `tools/numeric_fingerprint.py` and `tools/compare_fingerprints.py` check this, and [`RENAMES.md`](../RENAMES.md) lists the names. The five figures were drawn again from the stored CSV files with English labels (`scripts/05_figures.py` and `verification/scripts/20_analysis.py`).

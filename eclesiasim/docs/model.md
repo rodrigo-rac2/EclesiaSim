@@ -1,21 +1,21 @@
-# Definição do modelo (`modelo.py`)
+# Definition of the model (`model.py`)
 
-Este documento detalha como é a criação do ambiente e como os agentes atuam sobre ele. Esse é o motor central do projeto.
+This document details how the environment is created and how the agents act on it. This is the central engine of the project.
 
-## 📌 Principais atribuições
+## 📌 Main responsibilities
 
-### 1. Inicialização da População
-Responsável por criar o ambiente onde os agentes atuarão (rede de contatos) e definir quantos agentes começarão em cada estado, baseando-se nos parâmetros iniciais.
+### 1. Initialization of the Population
+Responsible for creating the environment where the agents will act (contact network) and for defining how many agents start in each state, based on the initial parameters.
 
-### 2. Ciclo de Vida
-Coordena a passagem do tempo na simulação. A cada "rodada", o modelo ordena que os agentes interajam e atualizem seus estados.
+### 2. Life Cycle
+Coordinates the passage of time in the simulation. At each "round", the model orders the agents to interact and update their states.
 
-### 3. Coleta de Resultados
-Monitora o que acontece durante a simulação para gerar os dados (tabelas e gráficos) que serão exibidos na interface.
+### 3. Collection of Results
+Monitors what happens during the simulation to generate the data (tables and charts) that will be shown in the interface.
 
 ---
 
-## 🔗 Integração
-O modelo atua como o "maestro":
-* **Com os Agentes:** Ele utiliza as regras definidas em `agentes.py` para processar as interações.
-* **Com a Calibração:** Ele é chamado repetidamente pelo arquivo `calibracao.py` para testar se os parâmetros sugeridos pelo Algoritmo Genético são eficazes.
+## 🔗 Integration
+The model acts as the "conductor":
+* **With the Agents:** it uses the rules defined in `agents.py` to process the interactions.
+* **With the Calibration:** it is called repeatedly by the file `ga_calibration.py` to test whether the parameters suggested by the Genetic Algorithm are effective.

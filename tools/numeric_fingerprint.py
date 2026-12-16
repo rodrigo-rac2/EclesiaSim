@@ -7,7 +7,8 @@ For every text file under a results folder, three fingerprints are computed:
   columns  CSV only: for each column position, the sorted numeric cells, as written;
   leaves   JSON only: the sorted numeric leaves, as written.
 Numbers are compared as the exact text stored in the file, never as parsed floats.
-Digits that belong to a name (T10, rmse_30_mean, run2) are not numeric tokens.
+Digits inside a name (T10, rmse_30_mean, run2) are not numeric tokens. A number that
+closes a name after an underscore (infection_rate_0.05) is one, because it is a setting.
 A number written right after a literal backslash-n, as in a stored pytest report, is one.
 """
 import csv
@@ -19,8 +20,13 @@ import sys
 
 RESULT_DIRS = ("resultados", "results")
 # A token starts where no letter, underscore, digit or decimal point comes before it,
-# or right after a literal "\\n" written inside a stored pytest report.
-TOKEN = re.compile(r"(?:(?<![A-Za-z_0-9.])|(?<=\\n))-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+# or right after a literal "\\n" written inside a stored pytest report, or after an
+# underscore when the number closes the name (infection_rate_0.05). A dotted run such
+# as 3.13.12 is one token, so every component of a version is compared.
+TOKEN = re.compile(
+    r"(?:(?<![A-Za-z0-9_.])|(?<=\\n)|(?<=_)(?=\d+(?:\.\d+)*(?![A-Za-z0-9_.])))"
+    r"-?\d+(?:\.\d+)*(?:[eE][-+]?\d+)?"
+)
 NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 
 

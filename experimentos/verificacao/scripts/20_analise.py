@@ -83,8 +83,10 @@ for v in V:
     for k in ["pico", "t_pico", "final"]:
         g = r.groupby("semente_modelo")[k]
         vd = float(g.var(ddof=1).mean()); vt = float(r[k].var(ddof=1))
+        # a fracao usa somas de quadrados (dentro das sementes sobre o total), para ficar entre 0 e 1
+        sqd = float(((r[k] - g.transform("mean")) ** 2).sum()); sqt = float(((r[k] - r[k].mean()) ** 2).sum())
         q[k] = {"dp_dentro_da_mesma_semente": float(np.sqrt(vd)), "dp_total_300": float(np.sqrt(vt)),
-                "fracao_da_variancia_dentro_da_mesma_semente": vd / vt if vt else 0.0,
+                "fracao_da_variancia_dentro_da_mesma_semente": sqd / sqt if sqt else 0.0,
                 "amplitude_media_dentro_da_semente": float((g.max() - g.min()).mean()), "amplitude_maxima": float((g.max() - g.min()).max())}
     f = apt[v].aptidao_rmse
     q["aptidao_do_mesmo_individuo_30_avaliacoes"] = {"media": float(f.mean()), "dp": float(f.std(ddof=1)), "min": float(f.min()), "max": float(f.max()),

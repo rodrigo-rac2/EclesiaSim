@@ -99,21 +99,21 @@
       "pico": {
         "dp_dentro_da_mesma_semente": 31.6989250898489,
         "dp_total_300": 44.9508066303866,
-        "fracao_da_variancia_dentro_da_mesma_semente": 0.49729499946098615,
+        "fracao_da_variancia_dentro_da_mesma_semente": 0.4490623740952047,
         "amplitude_media_dentro_da_semente": 99.86666666666666,
         "amplitude_maxima": 180.0
       },
       "t_pico": {
         "dp_dentro_da_mesma_semente": 6.947128370239936,
         "dp_total_300": 7.424364812231811,
-        "fracao_da_variancia_dentro_da_mesma_semente": 0.8755723540073259,
+        "fracao_da_variancia_dentro_da_mesma_semente": 0.7906506206755118,
         "amplitude_media_dentro_da_semente": 20.733333333333334,
         "amplitude_maxima": 40.0
       },
       "final": {
         "dp_dentro_da_mesma_semente": 23.29949133127795,
         "dp_total_300": 26.554873877395273,
-        "fracao_da_variancia_dentro_da_mesma_semente": 0.769846949604593,
+        "fracao_da_variancia_dentro_da_mesma_semente": 0.6951795197098332,
         "amplitude_media_dentro_da_semente": 72.96666666666667,
         "amplitude_maxima": 108.0
       },
@@ -131,21 +131,21 @@
       "pico": {
         "dp_dentro_da_mesma_semente": 31.6989250898489,
         "dp_total_300": 44.9508066303866,
-        "fracao_da_variancia_dentro_da_mesma_semente": 0.49729499946098615,
+        "fracao_da_variancia_dentro_da_mesma_semente": 0.4490623740952047,
         "amplitude_media_dentro_da_semente": 99.86666666666666,
         "amplitude_maxima": 180.0
       },
       "t_pico": {
         "dp_dentro_da_mesma_semente": 6.947128370239936,
         "dp_total_300": 7.424364812231811,
-        "fracao_da_variancia_dentro_da_mesma_semente": 0.8755723540073259,
+        "fracao_da_variancia_dentro_da_mesma_semente": 0.7906506206755118,
         "amplitude_media_dentro_da_semente": 20.733333333333334,
         "amplitude_maxima": 40.0
       },
       "final": {
         "dp_dentro_da_mesma_semente": 23.417973470851006,
         "dp_total_300": 26.752030315014853,
-        "fracao_da_variancia_dentro_da_mesma_semente": 0.7662758235970462,
+        "fracao_da_variancia_dentro_da_mesma_semente": 0.6919547570943226,
         "amplitude_media_dentro_da_semente": 72.96666666666667,
         "amplitude_maxima": 107.0
       },

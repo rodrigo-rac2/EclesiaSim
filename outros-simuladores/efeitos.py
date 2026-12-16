@@ -72,5 +72,6 @@ if a.sim == "covid_abm":
     out["maior_soma_dos_estados_com_reinfection_rate_0.05"] = ms([d[ad.ESTADOS].sum(axis=1).max() for d in d3])
     d4 = [rodar(s, ptrans=0.0, death_rate=0.0, I0=0.2, recovery_days=21, recovery_sd=0) for s in range(1, 6)]
     out["primeira_coleta_sem_infectados_com_recovery_days_21_e_sd_0"] = ms_do_evento([passo_do_evento(d.infected == 0) for d in d4])
+os.makedirs(a.saida, exist_ok=True)
 json.dump(out, open(os.path.join(a.saida, f"efeitos_{ad.NOME}.json"), "w"), indent=2)
 print(json.dumps(out, indent=2))

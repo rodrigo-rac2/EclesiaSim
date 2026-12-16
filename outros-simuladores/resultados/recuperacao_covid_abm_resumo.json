@@ -1,0 +1,100 @@
+{
+  "sim": "covid_abm",
+  "serie": "infected",
+  "pontos": 91,
+  "parametros_verdadeiros": {
+    "ptrans": 0.25,
+    "I0": 0.01,
+    "progression_period": 3,
+    "progression_sd": 2,
+    "reinfection_rate": 0.0,
+    "death_rate": 0.0193,
+    "recovery_days": 21,
+    "recovery_sd": 7,
+    "severe": 0.18
+  },
+  "limites": {
+    "ptrans": [
+      0.0,
+      1.0
+    ],
+    "I0": [
+      0.0,
+      0.05
+    ],
+    "progression_period": [
+      0.0,
+      15.0
+    ],
+    "progression_sd": [
+      0.0,
+      10.0
+    ],
+    "reinfection_rate": [
+      0.0,
+      0.05
+    ],
+    "death_rate": [
+      0.0,
+      0.0965
+    ],
+    "recovery_days": [
+      0.0,
+      105.0
+    ],
+    "recovery_sd": [
+      0.0,
+      35.0
+    ],
+    "severe": [
+      0.0,
+      0.9
+    ]
+  },
+  "aptidao_parametros_verdadeiros": 16.73009835924956,
+  "aptidao_verdadeiros_30x_globais_fixados_valores_distintos": 1,
+  "aptidao_verdadeiros_30x_globais_fixados_min_max": [
+    16.73009835924956,
+    16.73009835924956
+  ],
+  "aptidao_verdadeiros_30x_globais_livres_valores_distintos": 30,
+  "aptidao_verdadeiros_30x_globais_livres_min_max": [
+    8.092070563473404,
+    28.29520541722051
+  ],
+  "rmse_30_verdadeiros_media": 17.436334514378586,
+  "rmse_30_verdadeiros_dp": 10.93234164511548,
+  "erro_padrao_media_de_3": 6.311790391680379,
+  "aptidao_min_geracao_0": [
+    84.43745424730179,
+    77.92852983092779,
+    32.523095767420905
+  ],
+  "aptidao_min_geracao_10": [
+    13.747054985876048,
+    27.158068823409952,
+    29.470976259693895
+  ],
+  "aptidao_melhor_por_rodada": [
+    13.747054985876048,
+    21.067652174136356,
+    28.803511798786094
+  ],
+  "rmse_30_solucoes_media": [
+    18.972826743765367,
+    28.43273051293664,
+    37.030796510294955
+  ],
+  "diferenca_rmse_verdadeiros_menos_solucoes": [
+    -1.5364922293867807,
+    -10.996395998558054,
+    -19.59446199591637
+  ],
+  "parametros_recuperados_por_rodada": [
+    5,
+    2,
+    0
+  ],
+  "total_de_parametros": 9,
+  "recuperou_todos_nas_tres_rodadas": false
+}

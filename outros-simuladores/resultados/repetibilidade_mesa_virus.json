@@ -1,0 +1,31 @@
+{
+  "sim": "mesa_virus",
+  "serie": "Infected",
+  "condicoes": [
+    {
+      "condicao": "A: seed fixa, globais diferentes",
+      "execucoes": 300,
+      "seeds_com_as_10_execucoes_identicas": 0,
+      "series_distintas": 292,
+      "amplitude_media_do_passo_do_pico": 8.466666666666667,
+      "amplitude_maxima_do_passo_do_pico": 16.0,
+      "amplitude_media_do_pico": 6.566666666666666,
+      "amplitude_maxima_do_pico": 9.0,
+      "pico_medio": 7.03,
+      "parcela_da_variancia_dentro_da_seed": 0.8962706822534541
+    },
+    {
+      "condicao": "B: seed fixa, globais iguais",
+      "execucoes": 300,
+      "seeds_com_as_10_execucoes_identicas": 30,
+      "series_distintas": 30,
+      "amplitude_media_do_passo_do_pico": 0.0,
+      "amplitude_maxima_do_passo_do_pico": 0.0,
+      "amplitude_media_do_pico": 0.0,
+      "amplitude_maxima_do_pico": 0.0,
+      "pico_medio": 7.533333333333333,
+      "parcela_da_variancia_dentro_da_seed": 0.0
+    }
+  ],
+  "series_distintas_entre_30_seeds": 28
+}

@@ -1,0 +1,10 @@
+Python 3.13.12
+deap==1.4.3
+mesa==3.1.2
+networkx==2.8.8
+numpy==2.3.3
+pandas==2.3.3
+python-dateutil==4.0.0
+pytz==2026.6
+tqdm==4.70.2
+tzdata==2026.6

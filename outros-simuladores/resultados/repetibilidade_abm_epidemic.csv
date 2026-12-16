@@ -1,0 +1,901 @@
+sim,condicao,seed,execucao,estado_global,pico,passo_do_pico,final
+abm_epidemic,"A: seed fixa, globais diferentes",1,0,101000,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,1,101001,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,2,101002,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,3,101003,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,4,101004,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,5,101005,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,6,101006,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,7,101007,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,8,101008,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",1,9,101009,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,0,102000,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,1,102001,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,2,102002,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,3,102003,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,4,102004,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,5,102005,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,6,102006,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,7,102007,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,8,102008,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",2,9,102009,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,0,103000,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,1,103001,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,2,103002,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,3,103003,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,4,103004,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,5,103005,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,6,103006,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,7,103007,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,8,103008,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",3,9,103009,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,0,104000,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,1,104001,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,2,104002,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,3,104003,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,4,104004,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,5,104005,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,6,104006,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,7,104007,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,8,104008,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",4,9,104009,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,0,105000,99.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,1,105001,99.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,2,105002,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,3,105003,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,4,105004,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,5,105005,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,6,105006,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,7,105007,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,8,105008,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",5,9,105009,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,0,106000,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,1,106001,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,2,106002,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,3,106003,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,4,106004,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,5,106005,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,6,106006,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,7,106007,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,8,106008,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",6,9,106009,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,0,107000,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,1,107001,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,2,107002,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,3,107003,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,4,107004,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,5,107005,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,6,107006,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,7,107007,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,8,107008,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",7,9,107009,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,0,108000,99.0,110,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,1,108001,99.0,110,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,2,108002,99.0,114,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,3,108003,99.0,113,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,4,108004,99.0,110,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,5,108005,99.0,114,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,6,108006,99.0,110,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,7,108007,99.0,114,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,8,108008,99.0,114,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",8,9,108009,99.0,114,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,0,109000,99.0,114,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,1,109001,99.0,114,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,2,109002,99.0,114,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,3,109003,99.0,119,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,4,109004,99.0,117,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,5,109005,99.0,113,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,6,109006,99.0,119,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,7,109007,99.0,119,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,8,109008,99.0,116,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",9,9,109009,99.0,118,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,0,110000,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,1,110001,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,2,110002,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,3,110003,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,4,110004,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,5,110005,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,6,110006,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,7,110007,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,8,110008,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",10,9,110009,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,0,111000,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,1,111001,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,2,111002,100.0,110,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,3,111003,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,4,111004,100.0,110,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,5,111005,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,6,111006,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,7,111007,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,8,111008,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",11,9,111009,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,0,112000,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,1,112001,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,2,112002,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,3,112003,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,4,112004,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,5,112005,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,6,112006,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,7,112007,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,8,112008,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",12,9,112009,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,0,113000,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,1,113001,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,2,113002,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,3,113003,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,4,113004,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,5,113005,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,6,113006,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,7,113007,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,8,113008,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",13,9,113009,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,0,114000,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,1,114001,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,2,114002,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,3,114003,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,4,114004,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,5,114005,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,6,114006,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,7,114007,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,8,114008,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",14,9,114009,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,0,115000,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,1,115001,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,2,115002,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,3,115003,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,4,115004,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,5,115005,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,6,115006,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,7,115007,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,8,115008,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",15,9,115009,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,0,116000,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,1,116001,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,2,116002,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,3,116003,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,4,116004,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,5,116005,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,6,116006,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,7,116007,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,8,116008,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",16,9,116009,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,0,117000,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,1,117001,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,2,117002,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,3,117003,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,4,117004,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,5,117005,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,6,117006,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,7,117007,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,8,117008,99.0,101,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",17,9,117009,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,0,118000,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,1,118001,99.0,110,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,2,118002,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,3,118003,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,4,118004,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,5,118005,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,6,118006,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,7,118007,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,8,118008,100.0,110,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",18,9,118009,99.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,0,119000,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,1,119001,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,2,119002,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,3,119003,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,4,119004,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,5,119005,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,6,119006,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,7,119007,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,8,119008,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",19,9,119009,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,0,120000,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,1,120001,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,2,120002,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,3,120003,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,4,120004,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,5,120005,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,6,120006,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,7,120007,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,8,120008,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",20,9,120009,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,0,121000,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,1,121001,100.0,97,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,2,121002,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,3,121003,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,4,121004,100.0,97,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,5,121005,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,6,121006,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,7,121007,100.0,97,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,8,121008,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",21,9,121009,100.0,97,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,0,122000,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,1,122001,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,2,122002,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,3,122003,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,4,122004,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,5,122005,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,6,122006,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,7,122007,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,8,122008,100.0,109,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",22,9,122009,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,0,123000,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,1,123001,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,2,123002,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,3,123003,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,4,123004,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,5,123005,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,6,123006,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,7,123007,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,8,123008,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",23,9,123009,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,0,124000,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,1,124001,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,2,124002,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,3,124003,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,4,124004,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,5,124005,100.0,102,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,6,124006,99.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,7,124007,99.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,8,124008,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",24,9,124009,99.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,0,125000,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,1,125001,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,2,125002,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,3,125003,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,4,125004,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,5,125005,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,6,125006,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,7,125007,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,8,125008,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",25,9,125009,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,0,126000,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,1,126001,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,2,126002,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,3,126003,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,4,126004,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,5,126005,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,6,126006,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,7,126007,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,8,126008,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",26,9,126009,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,0,127000,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,1,127001,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,2,127002,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,3,127003,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,4,127004,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,5,127005,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,6,127006,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,7,127007,100.0,105,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,8,127008,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",27,9,127009,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,0,128000,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,1,128001,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,2,128002,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,3,128003,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,4,128004,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,5,128005,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,6,128006,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,7,128007,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,8,128008,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",28,9,128009,100.0,108,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,0,129000,100.0,98,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,1,129001,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,2,129002,100.0,101,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,3,129003,100.0,101,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,4,129004,100.0,101,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,5,129005,100.0,101,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,6,129006,100.0,101,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,7,129007,100.0,100,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,8,129008,100.0,101,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",29,9,129009,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,0,130000,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,1,130001,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,2,130002,100.0,106,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,3,130003,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,4,130004,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,5,130005,100.0,103,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,6,130006,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,7,130007,100.0,107,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,8,130008,100.0,104,99.0
+abm_epidemic,"A: seed fixa, globais diferentes",30,9,130009,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,0,1,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,1,1,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,2,1,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,3,1,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,4,1,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,5,1,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,6,1,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,7,1,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,8,1,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",1,9,1,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,0,2,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,1,2,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,2,2,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,3,2,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,4,2,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,5,2,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,6,2,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,7,2,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,8,2,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",2,9,2,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,0,3,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,1,3,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,2,3,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,3,3,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,4,3,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,5,3,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,6,3,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,7,3,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,8,3,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",3,9,3,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,0,4,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,1,4,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,2,4,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,3,4,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,4,4,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,5,4,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,6,4,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,7,4,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,8,4,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",4,9,4,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,0,5,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,1,5,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,2,5,99.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,3,5,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,4,5,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,5,5,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,6,5,99.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,7,5,99.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,8,5,99.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",5,9,5,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,0,6,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,1,6,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,2,6,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,3,6,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,4,6,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,5,6,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,6,6,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,7,6,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,8,6,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",6,9,6,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,0,7,100.0,102,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,1,7,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,2,7,100.0,102,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,3,7,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,4,7,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,5,7,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,6,7,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,7,7,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,8,7,100.0,102,99.0
+abm_epidemic,"B: seed fixa, globais iguais",7,9,7,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,0,8,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,1,8,99.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,2,8,99.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,3,8,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,4,8,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,5,8,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,6,8,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,7,8,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,8,8,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",8,9,8,99.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,0,9,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,1,9,99.0,119,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,2,9,99.0,119,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,3,9,99.0,118,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,4,9,99.0,116,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,5,9,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,6,9,99.0,119,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,7,9,99.0,115,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,8,9,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",9,9,9,99.0,114,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,0,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,1,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,2,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,3,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,4,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,5,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,6,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,7,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,8,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",10,9,10,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,0,11,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,1,11,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,2,11,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,3,11,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,4,11,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,5,11,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,6,11,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,7,11,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,8,11,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",11,9,11,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,0,12,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,1,12,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,2,12,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,3,12,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,4,12,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,5,12,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,6,12,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,7,12,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,8,12,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",12,9,12,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,0,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,1,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,2,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,3,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,4,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,5,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,6,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,7,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,8,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",13,9,13,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,0,14,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,1,14,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,2,14,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,3,14,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,4,14,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,5,14,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,6,14,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,7,14,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,8,14,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",14,9,14,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,0,15,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,1,15,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,2,15,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,3,15,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,4,15,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,5,15,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,6,15,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,7,15,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,8,15,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",15,9,15,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,0,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,1,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,2,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,3,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,4,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,5,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,6,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,7,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,8,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",16,9,16,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,0,17,100.0,102,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,1,17,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,2,17,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,3,17,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,4,17,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,5,17,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,6,17,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,7,17,100.0,102,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,8,17,100.0,102,99.0
+abm_epidemic,"B: seed fixa, globais iguais",17,9,17,100.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,0,18,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,1,18,99.0,110,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,2,18,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,3,18,99.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,4,18,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,5,18,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,6,18,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,7,18,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,8,18,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",18,9,18,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,0,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,1,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,2,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,3,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,4,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,5,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,6,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,7,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,8,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",19,9,19,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,0,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,1,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,2,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,3,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,4,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,5,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,6,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,7,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,8,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",20,9,20,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,0,21,100.0,97,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,1,21,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,2,21,100.0,97,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,3,21,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,4,21,100.0,97,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,5,21,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,6,21,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,7,21,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,8,21,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",21,9,21,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,0,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,1,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,2,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,3,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,4,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,5,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,6,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,7,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,8,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",22,9,22,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,0,23,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,1,23,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,2,23,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,3,23,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,4,23,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,5,23,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,6,23,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,7,23,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,8,23,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",23,9,23,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,0,24,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,1,24,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,2,24,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,3,24,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,4,24,99.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,5,24,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,6,24,99.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,7,24,99.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,8,24,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",24,9,24,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,0,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,1,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,2,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,3,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,4,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,5,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,6,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,7,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,8,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",25,9,25,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,0,26,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,1,26,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,2,26,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,3,26,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,4,26,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,5,26,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,6,26,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,7,26,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,8,26,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",26,9,26,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,0,27,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,1,27,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,2,27,100.0,101,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,3,27,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,4,27,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,5,27,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,6,27,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,7,27,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,8,27,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",27,9,27,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,0,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,1,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,2,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,3,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,4,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,5,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,6,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,7,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,8,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",28,9,28,100.0,108,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,0,29,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,1,29,100.0,99,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,2,29,100.0,99,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,3,29,100.0,101,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,4,29,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,5,29,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,6,29,100.0,98,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,7,29,100.0,109,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,8,29,100.0,105,99.0
+abm_epidemic,"B: seed fixa, globais iguais",29,9,29,100.0,100,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,0,30,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,1,30,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,2,30,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,3,30,100.0,106,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,4,30,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,5,30,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,6,30,100.0,107,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,7,30,100.0,104,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,8,30,100.0,103,99.0
+abm_epidemic,"B: seed fixa, globais iguais",30,9,30,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,0,1,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,1,1,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,2,1,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,3,1,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,4,1,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,5,1,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,6,1,100.0,98,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,7,1,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,8,1,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",1,9,1,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,0,2,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,1,2,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,2,2,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,3,2,99.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,4,2,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,5,2,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,6,2,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,7,2,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,8,2,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",2,9,2,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,0,3,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,1,3,99.0,117,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,2,3,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,3,3,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,4,3,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,5,3,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,6,3,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,7,3,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,8,3,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",3,9,3,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,0,4,99.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,1,4,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,2,4,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,3,4,99.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,4,4,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,5,4,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,6,4,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,7,4,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,8,4,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",4,9,4,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,0,5,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,1,5,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,2,5,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,3,5,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,4,5,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,5,5,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,6,5,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,7,5,99.0,113,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,8,5,99.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",5,9,5,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,0,6,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,1,6,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,2,6,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,3,6,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,4,6,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,5,6,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,6,6,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,7,6,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,8,6,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",6,9,6,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,0,7,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,1,7,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,2,7,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,3,7,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,4,7,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,5,7,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,6,7,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,7,7,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,8,7,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",7,9,7,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,0,8,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,1,8,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,2,8,99.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,3,8,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,4,8,100.0,99,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,5,8,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,6,8,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,7,8,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,8,8,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",8,9,8,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,0,9,99.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,1,9,100.0,99,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,2,9,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,3,9,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,4,9,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,5,9,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,6,9,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,7,9,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,8,9,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",9,9,9,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,0,10,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,1,10,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,2,10,99.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,3,10,99.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,4,10,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,5,10,99.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,6,10,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,7,10,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,8,10,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",10,9,10,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,0,11,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,1,11,99.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,2,11,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,3,11,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,4,11,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,5,11,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,6,11,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,7,11,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,8,11,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",11,9,11,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,0,12,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,1,12,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,2,12,99.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,3,12,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,4,12,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,5,12,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,6,12,99.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,7,12,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,8,12,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",12,9,12,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,0,13,99.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,1,13,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,2,13,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,3,13,100.0,99,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,4,13,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,5,13,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,6,13,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,7,13,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,8,13,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",13,9,13,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,0,14,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,1,14,99.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,2,14,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,3,14,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,4,14,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,5,14,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,6,14,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,7,14,100.0,99,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,8,14,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",14,9,14,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,0,15,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,1,15,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,2,15,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,3,15,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,4,15,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,5,15,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,6,15,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,7,15,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,8,15,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",15,9,15,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,0,16,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,1,16,99.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,2,16,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,3,16,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,4,16,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,5,16,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,6,16,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,7,16,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,8,16,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",16,9,16,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,0,17,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,1,17,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,2,17,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,3,17,100.0,99,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,4,17,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,5,17,100.0,98,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,6,17,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,7,17,99.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,8,17,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",17,9,17,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,0,18,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,1,18,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,2,18,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,3,18,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,4,18,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,5,18,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,6,18,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,7,18,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,8,18,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",18,9,18,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,0,19,99.0,113,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,1,19,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,2,19,99.0,115,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,3,19,99.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,4,19,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,5,19,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,6,19,99.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,7,19,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,8,19,99.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",19,9,19,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,0,20,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,1,20,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,2,20,100.0,98,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,3,20,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,4,20,99.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,5,20,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,6,20,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,7,20,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,8,20,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",20,9,20,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,0,21,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,1,21,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,2,21,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,3,21,99.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,4,21,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,5,21,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,6,21,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,7,21,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,8,21,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",21,9,21,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,0,22,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,1,22,99.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,2,22,99.0,116,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,3,22,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,4,22,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,5,22,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,6,22,98.0,119,98.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,7,22,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,8,22,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",22,9,22,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,0,23,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,1,23,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,2,23,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,3,23,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,4,23,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,5,23,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,6,23,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,7,23,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,8,23,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",23,9,23,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,0,24,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,1,24,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,2,24,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,3,24,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,4,24,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,5,24,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,6,24,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,7,24,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,8,24,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",24,9,24,100.0,99,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,0,25,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,1,25,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,2,25,99.0,118,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,3,25,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,4,25,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,5,25,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,6,25,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,7,25,99.0,112,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,8,25,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",25,9,25,99.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,0,26,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,1,26,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,2,26,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,3,26,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,4,26,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,5,26,100.0,110,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,6,26,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,7,26,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,8,26,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",26,9,26,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,0,27,99.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,1,27,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,2,27,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,3,27,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,4,27,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,5,27,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,6,27,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,7,27,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,8,27,99.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",27,9,27,100.0,98,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,0,28,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,1,28,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,2,28,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,3,28,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,4,28,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,5,28,100.0,108,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,6,28,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,7,28,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,8,28,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",28,9,28,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,0,29,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,1,29,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,2,29,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,3,29,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,4,29,100.0,100,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,5,29,100.0,101,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,6,29,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,7,29,100.0,106,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,8,29,100.0,105,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",29,9,29,100.0,107,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,0,30,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,1,30,100.0,102,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,2,30,99.0,112,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,3,30,100.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,4,30,99.0,109,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,5,30,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,6,30,100.0,103,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,7,30,100.0,99,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,8,30,100.0,104,99.0
+abm_epidemic,"C: sem seed no construtor, globais iguais",30,9,30,100.0,105,99.0

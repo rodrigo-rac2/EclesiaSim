@@ -1,0 +1,43 @@
+{
+  "sim": "abm_epidemic",
+  "serie": "Infected",
+  "condicoes": [
+    {
+      "condicao": "A: seed fixa, globais diferentes",
+      "execucoes": 300,
+      "seeds_com_as_10_execucoes_identicas": 7,
+      "series_distintas": 110,
+      "amplitude_media_do_passo_do_pico": 3.466666666666667,
+      "amplitude_maxima_do_passo_do_pico": 10.0,
+      "amplitude_media_do_pico": 0.13333333333333333,
+      "amplitude_maxima_do_pico": 1.0,
+      "pico_medio": 99.88666666666667,
+      "parcela_da_variancia_dentro_da_seed": 0.258735072976559
+    },
+    {
+      "condicao": "B: seed fixa, globais iguais",
+      "execucoes": 300,
+      "seeds_com_as_10_execucoes_identicas": 7,
+      "series_distintas": 107,
+      "amplitude_media_do_passo_do_pico": 3.1333333333333333,
+      "amplitude_maxima_do_passo_do_pico": 10.0,
+      "amplitude_media_do_pico": 0.13333333333333333,
+      "amplitude_maxima_do_pico": 1.0,
+      "pico_medio": 99.91,
+      "parcela_da_variancia_dentro_da_seed": 0.27269027269027263
+    },
+    {
+      "condicao": "C: sem seed no construtor, globais iguais",
+      "execucoes": 300,
+      "seeds_com_as_10_execucoes_identicas": 0,
+      "series_distintas": 300,
+      "amplitude_media_do_passo_do_pico": 9.266666666666667,
+      "amplitude_maxima_do_passo_do_pico": 17.0,
+      "amplitude_media_do_pico": 0.6666666666666666,
+      "amplitude_maxima_do_pico": 1.0,
+      "pico_medio": 99.9,
+      "parcela_da_variancia_dentro_da_seed": 0.8962962962962963
+    }
+  ],
+  "series_distintas_entre_30_seeds": 30
+}

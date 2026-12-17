@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fast-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the tag original-version is read by one test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: experiments/scripts/requirements-utf8.txt
+      - name: Install the dependencies
+        run: python -m pip install -r experiments/scripts/requirements-utf8.txt pytest
+      - name: Run the fast suite
+        run: python -m pytest

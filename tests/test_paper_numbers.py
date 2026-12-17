@@ -125,6 +125,23 @@ def test_the_two_corrections_change_five_lines():
 
 # ---------- section 4.3: reference run and sensitivity
 
+def test_verification_program_on_the_original_version_equals_the_stored_file(original_code, tmp_path):
+    # 00_verification.py also runs on the corrected version. Its output for the original version must
+    # stay the stored one. The machine, the library versions and the measured time are not compared.
+    output = tmp_path / "00_verification.json"
+    run_script(os.path.join(SCRIPTS, "00_verification.py"), "--code", original_code / "eclesiasim", "--output", output)
+    with open(output) as f:
+        new = json.load(f)
+    with open(os.path.join(STORED, "00_verification.json")) as f:
+        stored = json.load(f)
+    not_compared = {"python", "platform", "processor", "versions", "mean_time_per_simulation_s"}
+    assert list(new) == list(stored)
+    for key in stored:
+        if key not in not_compared:
+            assert new[key] == stored[key], key
+    assert new["simulator.time_after_5_calls"] == 1
+
+
 @pytest.mark.slow
 def test_raw_outputs_of_the_reference_run_and_of_the_sensitivity_equal_the_stored_files(results):
     for name in ("01_base_raw.csv", "02_sensitivity_raw.csv"):

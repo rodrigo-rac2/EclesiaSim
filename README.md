@@ -34,14 +34,24 @@ To run a batch of tests and calibration, run the command:
 ---
     python ga_calibration.py
 
-## Verification tests
+## Tests
 
-The ten verification tests are in `tests/`.
+The tests are in `tests/`.
 
 ```bash
-pip install pytest
-python -m pytest tests
+pip install -r experiments/scripts/requirements-utf8.txt pytest
+python -m pytest            # fast suite
+python -m pytest -m slow    # regression of the numbers of the paper, several minutes
 ```
+
+| File | Content |
+|---|---|
+| `test_verification.py` | The ten verification tests (properties of the run) |
+| `test_agents.py`, `test_model.py`, `test_ga_calibration.py` | Unit tests: agent, transition rules, model, decoding of the chromosome and fitness function |
+| `test_experiments_flow.py` | Integration test of the experiment programs, with a short run and fixed seeds |
+| `test_paper_numbers.py` | Runs the programs of `experiments/` again on the original version and compares each number cited in the paper |
+
+The slow tests need the tag `original-version` in the clone. The fast suite runs on GitHub Actions at each push and pull request (`.github/workflows/tests.yml`).
 
 ## Experiments
 

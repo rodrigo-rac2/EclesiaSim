@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.9, pytest-9.2.0, pluggy-1.7.0 -- $CACHE/venv-covid/bin/python
+rootdir: other-simulators
+plugins: platformdirs-4.15.1
+collecting ... collected 14 items
+
+tests/test_covid_abm.py::test_c01_state_counts_sum_to_population PASSED
+tests/test_covid_abm.py::test_c01b_state_counts_sum_to_population_with_reinfection FAILED
+tests/test_covid_abm.py::test_c02_each_step_call_visits_the_living_agents_once PASSED
+tests/test_covid_abm.py::test_c03_step_counter_and_collections_equal_the_number_of_calls PASSED
+tests/test_covid_abm.py::test_c04_model_seed_reproduces_the_run_with_another_global_state FAILED
+tests/test_covid_abm.py::test_c04b_same_seed_and_same_global_state_reproduce PASSED
+tests/test_covid_abm.py::test_c04c_without_the_subclass_the_global_state_reproduces_the_run FAILED
+tests/test_covid_abm.py::test_c05_no_forbidden_transition PASSED
+tests/test_covid_abm.py::test_c06_degenerate_no_transmission_susceptibles_do_not_change PASSED
+tests/test_covid_abm.py::test_c07_extreme_no_lethality_no_dead PASSED
+tests/test_covid_abm.py::test_c08_extreme_no_initial_infected_nothing_changes PASSED
+tests/test_covid_abm.py::test_c09_initial_infection_lasts_recovery_days_steps FAILED
+tests/test_covid_abm.py::test_c10_proportion_of_dead_equals_death_rate proportion of dead 0.2090, documented 0.0193, standard error 0.0044
+FAILED
+tests/test_covid_abm.py::test_c11_initial_proportion_of_infected_equals_I0 PASSED
+
+=================================== FAILURES ===================================
+__________ test_c01b_state_counts_sum_to_population_with_reinfection ___________
+tests/test_covid_abm.py:29: in test_c01b_state_counts_sum_to_population_with_reinfection
+    assert (df[ad.STATES].sum(axis=1) == POP).all()
+E   assert np.False_
+E    +  where np.False_ = all()
+E    +    where all = 0     1000.0\n1     1000.0\n2     1000.0\n3     1000.0\n4     1002.0\n       ...  \n86    1059.0\n87    1058.0\n88    1058.0\n89    1058.0\n90    1059.0\nLength: 91, dtype: float64 == 1000.all
+E    +      where 0     1000.0\n1     1000.0\n2     1000.0\n3     1000.0\n4     1002.0\n       ...  \n86    1059.0\n87    1058.0\n88    1058.0\n89    1058.0\n90    1059.0\nLength: 91, dtype: float64 = sum(axis=1)
+E    +        where sum =     susceptible  infected  recovered  dead\n0           991         9          0   0.0\n1           927        73          0   0.0\n2           708       292          0   0.0\n3           328       671          1   0.0\n4            77       921          4   0.0\n..          ...       ...        ...   ...\n86           55         5        937  62.0\n87           54         6        936  62.0\n88           54         6        936  62.0\n89           56         4        936  62.0\n90           57         3        937  62.0\n\n[91 rows x 4 columns].sum
+_______ test_c04_model_seed_reproduces_the_run_with_another_global_state _______
+tests/test_covid_abm.py:62: in test_c04_model_seed_reproduces_the_run_with_another_global_state
+    assert d1[ad.STATES].equals(d2[ad.STATES])
+E   assert False
+E    +  where False = equals(    susceptible  infected  recovered  dead\n0           984        16          0   0.0\n1           859       141          0   0.0\n2           612       387          1   0.0\n3           268       728          2   2.0\n4            54       938          6   2.0\n..          ...       ...        ...   ...\n86            0         0        968  32.0\n87            0         0        968  32.0\n88            0         0        968  32.0\n89            0         0        968  32.0\n90            0         0        968  32.0\n\n[91 rows x 4 columns])
+E    +    where equals =     susceptible  infected  recovered  dead\n0           993         7          0   0.0\n1           934        66          0   0.0\n2           826       174          0   0.0\n3           606       389          4   1.0\n4           240       753          6   1.0\n..          ...       ...        ...   ...\n86            0         0        957  43.0\n87            0         0        957  43.0\n88            0         0        957  43.0\n89            0         0        957  43.0\n90            0         0        957  43.0\n\n[91 rows x 4 columns].equals
+______ test_c04c_without_the_subclass_the_global_state_reproduces_the_run ______
+tests/test_covid_abm.py:75: in test_c04c_without_the_subclass_the_global_state_reproduces_the_run
+    assert d1[ad.STATES].equals(d2[ad.STATES])
+E   assert False
+E    +  where False = equals(    susceptible  infected  recovered  dead\n0           993         7          0   0.0\n1           945        55          0   0.0\n2           839       161          0   0.0\n3           609       389          2   0.0\n4           239       758          3   0.0\n..          ...       ...        ...   ...\n86            0         0        960  40.0\n87            0         0        960  40.0\n88            0         0        960  40.0\n89            0         0        960  40.0\n90            0         0        960  40.0\n\n[91 rows x 4 columns])
+E    +    where equals =     susceptible  infected  recovered  dead\n0           993         7          0   0.0\n1           937        63          0   0.0\n2           827       173          0   0.0\n3           565       434          1   0.0\n4           202       794          3   1.0\n..          ...       ...        ...   ...\n86            0         0        961  39.0\n87            0         0        961  39.0\n88            0         0        961  39.0\n89            0         0        961  39.0\n90            0         0        961  39.0\n\n[91 rows x 4 columns].equals
+_____________ test_c09_initial_infection_lasts_recovery_days_steps _____________
+tests/test_covid_abm.py:113: in test_c09_initial_infection_lasts_recovery_days_steps
+    assert int((df.infected == 0).idxmax()) == days
+E   assert 22 == 21
+E    +  where 22 = int(22)
+E    +    where 22 = idxmax()
+E    +      where idxmax = 0     200\n1     200\n2     200\n3     200\n4     200\n     ... \n86      0\n87      0\n88      0\n89      0\n90      0\nName: infected, Length: 91, dtype: int64 == 0.idxmax
+E    +        where 0     200\n1     200\n2     200\n3     200\n4     200\n     ... \n86      0\n87      0\n88      0\n89      0\n90      0\nName: infected, Length: 91, dtype: int64 =     infected  recovered  susceptible  dead   R0  severe_cases\n0        200          0          800   0.0  0.0            42\n1        200          0          800   0.0  0.0            42\n2        200          0          800   0.0  0.0            42\n3        200          0          800   0.0  0.0            42\n4        200          0          800   0.0  0.0            42\n..       ...        ...          ...   ...  ...           ...\n86         0        200          800   0.0  0.0             0\n87         0        200          800   0.0  0.0             0\n88         0        200          800   0.0  0.0             0\n89         0        200          800   0.0  0.0             0\n90         0        200          800   0.0  0.0             0\n\n[91 rows x 6 columns].infected
+________________ test_c10_proportion_of_dead_equals_death_rate _________________
+tests/test_covid_abm.py:123: in test_c10_proportion_of_dead_equals_death_rate
+    assert abs(dead - rate) <= 4 * se
+E   assert np.float64(0.18969999999999998) <= (4 * 0.0043505758239571)
+E    +  where np.float64(0.18969999999999998) = abs((np.float64(0.209) - 0.0193))
+=========================== short test summary info ============================
+FAILED tests/test_covid_abm.py::test_c01b_state_counts_sum_to_population_with_reinfection
+FAILED tests/test_covid_abm.py::test_c04_model_seed_reproduces_the_run_with_another_global_state
+FAILED tests/test_covid_abm.py::test_c04c_without_the_subclass_the_global_state_reproduces_the_run
+FAILED tests/test_covid_abm.py::test_c09_initial_infection_lasts_recovery_days_steps
+FAILED tests/test_covid_abm.py::test_c10_proportion_of_dead_equals_death_rate
+========================= 5 failed, 9 passed in 8.26s ==========================

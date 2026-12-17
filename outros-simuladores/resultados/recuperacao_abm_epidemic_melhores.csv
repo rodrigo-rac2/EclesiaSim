@@ -1,4 +1,0 @@
-sim,semente_ga,aptidao,infection_rate,first_infection_time,incubation_period,recover_period,genes_fora_dos_limites,avaliacoes,tempo_s,rmse_30_media,rmse_30_dp,recuperado_infection_rate,recuperado_first_infection_time,recuperado_incubation_period,recuperado_recover_period,recuperados
-abm_epidemic,1,1.6383819404494144,0.25,8,20,121,1,906,50.8,3.533372634938472,1.890483337536529,False,True,True,False,2
-abm_epidemic,2,1.3203667351534174,0.19202152596547473,8,21,242,0,922,49.4,5.225653629953004,2.7942037143794347,False,True,True,False,2
-abm_epidemic,3,2.3330928736138286,0.25,22,15,312,1,921,52.6,3.903510554085477,2.1129761887011336,False,False,False,False,0

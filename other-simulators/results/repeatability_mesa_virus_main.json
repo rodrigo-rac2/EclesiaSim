@@ -1,0 +1,31 @@
+{
+  "sim": "mesa_virus_main",
+  "series": "Infected",
+  "conditions": [
+    {
+      "condition": "A: fixed seed, different globals",
+      "runs": 300,
+      "seeds_with_the_10_runs_identical": 30,
+      "distinct_series": 30,
+      "mean_range_of_peak_step": 0.0,
+      "maximum_range_of_peak_step": 0.0,
+      "mean_range_of_peak": 0.0,
+      "maximum_range_of_peak": 0.0,
+      "mean_peak": 6.8,
+      "variance_share_within_seed": 0.0
+    },
+    {
+      "condition": "B: fixed seed, same globals",
+      "runs": 300,
+      "seeds_with_the_10_runs_identical": 30,
+      "distinct_series": 30,
+      "mean_range_of_peak_step": 0.0,
+      "maximum_range_of_peak_step": 0.0,
+      "mean_range_of_peak": 0.0,
+      "maximum_range_of_peak": 0.0,
+      "mean_peak": 6.8,
+      "variance_share_within_seed": 0.0
+    }
+  ],
+  "distinct_series_across_30_seeds": 30
+}

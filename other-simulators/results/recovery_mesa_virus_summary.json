@@ -1,0 +1,80 @@
+{
+  "sim": "mesa_virus",
+  "series": "Infected",
+  "points": 120,
+  "true_parameters": {
+    "virus_spread_chance": 0.4,
+    "virus_check_frequency": 0.4,
+    "recovery_chance": 0.3,
+    "gain_resistance_chance": 0.5,
+    "initial_outbreak_size": 1
+  },
+  "bounds": {
+    "virus_spread_chance": [
+      0.0,
+      1.0
+    ],
+    "virus_check_frequency": [
+      0.0,
+      1.0
+    ],
+    "recovery_chance": [
+      0.0,
+      1.0
+    ],
+    "gain_resistance_chance": [
+      0.0,
+      1.0
+    ],
+    "initial_outbreak_size": [
+      0.0,
+      5.0
+    ]
+  },
+  "fitness_true_parameters": 0.8714078608315061,
+  "fitness_true_30x_globals_fixed_distinct_values": 1,
+  "fitness_true_30x_globals_fixed_min_max": [
+    0.8714078608315061,
+    0.8714078608315061
+  ],
+  "fitness_true_30x_globals_free_distinct_values": 30,
+  "fitness_true_30x_globals_free_min_max": [
+    0.5537461107176319,
+    1.2208644865640839
+  ],
+  "rmse_30_true_mean": 0.9238020189674961,
+  "rmse_30_true_sd": 0.40208629310054,
+  "standard_error_of_mean_of_3": 0.23214462955905554,
+  "min_fitness_generation_0": [
+    0.8916958050001682,
+    0.7757461258962807,
+    0.7103383647632784
+  ],
+  "min_fitness_generation_10": [
+    0.5859299572005385,
+    0.493236436966981,
+    0.4413900421622537
+  ],
+  "best_fitness_by_run": [
+    0.5859299572005385,
+    0.493236436966981,
+    0.4413900421622537
+  ],
+  "rmse_30_solutions_mean": [
+    0.8305757824977577,
+    1.029882176426386,
+    0.8900989561339167
+  ],
+  "rmse_difference_true_minus_solutions": [
+    0.09322623646973849,
+    -0.10608015745888977,
+    0.03370306283357949
+  ],
+  "parameters_recovered_by_run": [
+    0,
+    3,
+    3
+  ],
+  "total_parameters": 5,
+  "recovered_all_in_the_three_runs": false
+}

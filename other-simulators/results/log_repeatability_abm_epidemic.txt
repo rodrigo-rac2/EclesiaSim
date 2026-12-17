@@ -1,0 +1,43 @@
+{
+  "sim": "abm_epidemic",
+  "series": "Infected",
+  "conditions": [
+    {
+      "condition": "A: fixed seed, different globals",
+      "runs": 300,
+      "seeds_with_the_10_runs_identical": 7,
+      "distinct_series": 111,
+      "mean_range_of_peak_step": 3.533333333333333,
+      "maximum_range_of_peak_step": 10.0,
+      "mean_range_of_peak": 0.13333333333333333,
+      "maximum_range_of_peak": 1.0,
+      "mean_peak": 99.90333333333334,
+      "variance_share_within_seed": 0.25575772999109303
+    },
+    {
+      "condition": "B: fixed seed, same globals",
+      "runs": 300,
+      "seeds_with_the_10_runs_identical": 7,
+      "distinct_series": 109,
+      "mean_range_of_peak_step": 3.4,
+      "maximum_range_of_peak_step": 11.0,
+      "mean_range_of_peak": 0.13333333333333333,
+      "maximum_range_of_peak": 1.0,
+      "mean_peak": 99.90333333333334,
+      "variance_share_within_seed": 0.24048861178266956
+    },
+    {
+      "condition": "C: no seed in the constructor, same globals",
+      "runs": 300,
+      "seeds_with_the_10_runs_identical": 0,
+      "distinct_series": 300,
+      "mean_range_of_peak_step": 10.8,
+      "maximum_range_of_peak_step": 18.0,
+      "mean_range_of_peak": 0.6666666666666666,
+      "maximum_range_of_peak": 1.0,
+      "mean_peak": 99.88,
+      "variance_share_within_seed": 0.8901515151515152
+    }
+  ],
+  "distinct_series_across_30_seeds": 30
+}

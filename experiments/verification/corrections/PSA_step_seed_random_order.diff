@@ -1,0 +1,38 @@
+--- a/eclesiasim/model.py
++++ b/eclesiasim/model.py
+@@ -1,5 +1,4 @@
+ from mesa import Model
+-from mesa.experimental.devs.simulator import ABMSimulator
+ import networkx as nx
+ from mesa.datacollection import DataCollector
+ from agents import CongregantAgent
+@@ -25,7 +24,6 @@
+ 
+         super().__init__(seed=seed)
+         self.num_agents = num_agents
+-        self.schedule = ABMSimulator()
+         self.running = True
+         self.network_topology = network_topology
+         self.congregant_agents = []
+@@ -58,14 +56,14 @@
+         self.G.add_nodes_from(range(self.num_agents))
+ 
+         if self.network_topology == "small-world":
+-            self.G = nx.watts_strogatz_graph(n=self.num_agents, k=4, p=rewiring_probability)
++            self.G = nx.watts_strogatz_graph(n=self.num_agents, k=4, p=rewiring_probability, seed=self.random)
+         elif self.network_topology == "star":
+             self.G = nx.star_graph(self.num_agents - 1)
+         else:
+             raise ValueError("Unrecognized network topology.")
+-        self.schedule.setup(self)
+ 
+     def step(self):
+-        for agent in self.congregant_agents:
+-            agent.step()
+-        self.schedule.run_next_event()
+\ No newline at end of file
++        order = list(self.congregant_agents)
++        self.random.shuffle(order)
++        for agent in order:
++            agent.step()
+\ No newline at end of file

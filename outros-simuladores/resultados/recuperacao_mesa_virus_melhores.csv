@@ -1,4 +1,0 @@
-sim,semente_ga,aptidao,virus_spread_chance,virus_check_frequency,recovery_chance,gain_resistance_chance,initial_outbreak_size,genes_fora_dos_limites,avaliacoes,tempo_s,rmse_30_media,rmse_30_dp,recuperado_virus_spread_chance,recuperado_virus_check_frequency,recuperado_recovery_chance,recuperado_gain_resistance_chance,recuperado_initial_outbreak_size,recuperados
-mesa_virus,1,0.5859299572005385,0.17885098721274578,0.23054668238050724,0.40249859277358363,1.0,2,1,904,3.6,0.8305757824977577,0.2698186191711634,False,False,False,False,False,0
-mesa_virus,2,0.493236436966981,0.36439970981999076,0.18392958444232632,0.317421754993319,0.9387503985415372,1,0,957,4.2,1.029882176426386,0.48324426338789456,True,False,True,False,True,3
-mesa_virus,3,0.4413900421622537,0.38709534881207625,0.3092237625935085,0.3009306093396667,0.793825696038049,1,0,904,4.0,0.8900989561339167,0.30938660756885794,True,False,True,False,True,3

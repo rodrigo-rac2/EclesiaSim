@@ -1,0 +1,59 @@
+{
+  "sim": "abm_epidemic_corrected",
+  "final_cases_(100_minus_susceptibles)": {
+    "mean": 10.766666666666667,
+    "sd": 5.751661429135264,
+    "min": 1.0,
+    "max": 23.0
+  },
+  "peak_infected": {
+    "mean": 5.833333333333333,
+    "sd": 3.0181443640586263,
+    "min": 1.0,
+    "max": 11.0
+  },
+  "step_at_which_susceptibles_reach_zero": {
+    "runs": 30,
+    "runs_in_which_it_occurred": 0,
+    "mean": null,
+    "sd": null,
+    "min": null,
+    "max": null
+  },
+  "infected_at_step_119": {
+    "mean": 5.466666666666667,
+    "sd": 3.3603502827813205,
+    "min": 0.0,
+    "max": 11.0
+  },
+  "final_cases_with_infection_rate_0.0": {
+    "mean": 1.0,
+    "sd": 0.0,
+    "min": 1.0,
+    "max": 1.0
+  },
+  "final_cases_with_infection_rate_0.05": {
+    "mean": 9.5,
+    "sd": 6.346477588219924,
+    "min": 1.0,
+    "max": 18.0
+  },
+  "final_cases_with_infection_rate_0.5": {
+    "mean": 100.0,
+    "sd": 0.0,
+    "min": 100.0,
+    "max": 100.0
+  },
+  "final_cases_with_infection_rate_0.95": {
+    "mean": 100.0,
+    "sd": 0.0,
+    "min": 100.0,
+    "max": 100.0
+  },
+  "final_cases_with_infection_rate_1.0": {
+    "mean": 100.0,
+    "sd": 0.0,
+    "min": 100.0,
+    "max": 100.0
+  }
+}

@@ -1,0 +1,78 @@
+{"sim": "abm_epidemic", "ga_seed": 1, "fitness": 1.6383819404494144, "infection_rate": 0.25, "first_infection_time": 8, "incubation_period": 20, "recover_period": 121, "genes_out_of_bounds": 1, "evaluations": 906, "time_s": 50.8, "rmse_30_mean": 3.533372634938472, "rmse_30_sd": 1.890483337536529, "recovered_infection_rate": false, "recovered_first_infection_time": true, "recovered_incubation_period": true, "recovered_recover_period": false, "recovered": 2}
+{"sim": "abm_epidemic", "ga_seed": 2, "fitness": 1.3203667351534174, "infection_rate": 0.19202152596547473, "first_infection_time": 8, "incubation_period": 21, "recover_period": 242, "genes_out_of_bounds": 0, "evaluations": 922, "time_s": 49.4, "rmse_30_mean": 5.225653629953004, "rmse_30_sd": 2.7942037143794347, "recovered_infection_rate": false, "recovered_first_infection_time": true, "recovered_incubation_period": true, "recovered_recover_period": false, "recovered": 2}
+{"sim": "abm_epidemic", "ga_seed": 3, "fitness": 2.3330928736138286, "infection_rate": 0.25, "first_infection_time": 22, "incubation_period": 15, "recover_period": 312, "genes_out_of_bounds": 1, "evaluations": 921, "time_s": 52.6, "rmse_30_mean": 3.903510554085477, "rmse_30_sd": 2.1129761887011336, "recovered_infection_rate": false, "recovered_first_infection_time": false, "recovered_incubation_period": false, "recovered_recover_period": false, "recovered": 0}
+{
+  "sim": "abm_epidemic",
+  "series": "Infected",
+  "points": 120,
+  "true_parameters": {
+    "infection_rate": 0.05,
+    "first_infection_time": 10,
+    "incubation_period": 20,
+    "recover_period": 100
+  },
+  "bounds": {
+    "infection_rate": [
+      0.0,
+      0.25
+    ],
+    "first_infection_time": [
+      0.0,
+      50.0
+    ],
+    "incubation_period": [
+      0.0,
+      100.0
+    ],
+    "recover_period": [
+      0.0,
+      500.0
+    ]
+  },
+  "fitness_true_parameters": 3.4049314035559384,
+  "fitness_true_30x_globals_fixed_distinct_values": 29,
+  "fitness_true_30x_globals_fixed_min_max": [
+    2.3688059393993606,
+    4.911587621780938
+  ],
+  "fitness_true_30x_globals_free_distinct_values": 28,
+  "fitness_true_30x_globals_free_min_max": [
+    2.3688059393993606,
+    4.976591364233229
+  ],
+  "rmse_30_true_mean": 4.108999758755568,
+  "rmse_30_true_sd": 2.0430450803483633,
+  "standard_error_of_mean_of_3": 1.1795526271056682,
+  "min_fitness_generation_0": [
+    3.2869324356003795,
+    2.9649466585019746,
+    9.751188844787745
+  ],
+  "min_fitness_generation_10": [
+    1.6383819404494144,
+    1.3203667351534174,
+    2.3330928736138286
+  ],
+  "best_fitness_by_run": [
+    1.6383819404494144,
+    1.3203667351534174,
+    2.3330928736138286
+  ],
+  "rmse_30_solutions_mean": [
+    3.533372634938472,
+    5.225653629953004,
+    3.903510554085477
+  ],
+  "rmse_difference_true_minus_solutions": [
+    0.5756271238170965,
+    -1.1166538711974354,
+    0.20548920467009157
+  ],
+  "parameters_recovered_by_run": [
+    2,
+    2,
+    0
+  ],
+  "total_parameters": 4,
+  "recovered_all_in_the_three_runs": false
+}

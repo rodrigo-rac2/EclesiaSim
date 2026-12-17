@@ -1,0 +1,80 @@
+{
+  "sim": "eclesiasim_original",
+  "series": "MEMBERSHIP",
+  "points": 120,
+  "true_parameters": {
+    "beta": 0.05,
+    "tau": 12,
+    "delta": 3,
+    "initial_proportion": 0.05,
+    "p_exit": 0.01
+  },
+  "bounds": {
+    "beta": [
+      0.001,
+      0.2
+    ],
+    "tau": [
+      1.0,
+      60.0
+    ],
+    "delta": [
+      1.0,
+      10.0
+    ],
+    "initial_proportion": [
+      0.01,
+      0.25
+    ],
+    "p_exit": [
+      0.0,
+      0.05
+    ]
+  },
+  "fitness_true_parameters": 47.33396585779932,
+  "fitness_true_30x_globals_fixed_distinct_values": 1,
+  "fitness_true_30x_globals_fixed_min_max": [
+    47.33396585779932,
+    47.33396585779932
+  ],
+  "fitness_true_30x_globals_free_distinct_values": 30,
+  "fitness_true_30x_globals_free_min_max": [
+    19.68088719685204,
+    54.94161404099557
+  ],
+  "rmse_30_true_mean": 33.8255572257672,
+  "rmse_30_true_sd": 17.88659257923253,
+  "standard_error_of_mean_of_3": 10.326829040505064,
+  "min_fitness_generation_0": [
+    69.26142319613012,
+    66.53824348190234,
+    60.72990862781926
+  ],
+  "min_fitness_generation_10": [
+    22.127354197708456,
+    21.040110667190177,
+    23.03146929290409
+  ],
+  "best_fitness_by_run": [
+    22.127354197708456,
+    21.040110667190177,
+    23.03146929290409
+  ],
+  "rmse_30_solutions_mean": [
+    30.63671789085084,
+    29.86965409755091,
+    27.90607202231984
+  ],
+  "rmse_difference_true_minus_solutions": [
+    3.1888393349163593,
+    3.9559031282162884,
+    5.919485203447358
+  ],
+  "parameters_recovered_by_run": [
+    0,
+    0,
+    1
+  ],
+  "total_parameters": 5,
+  "recovered_all_in_the_three_runs": false
+}

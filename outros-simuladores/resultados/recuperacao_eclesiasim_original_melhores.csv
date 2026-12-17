@@ -1,4 +1,0 @@
-sim,semente_ga,aptidao,beta,tau,delta,proporcao_inicial,p_saida,genes_fora_dos_limites,avaliacoes,tempo_s,rmse_30_media,rmse_30_dp,recuperado_beta,recuperado_tau,recuperado_delta,recuperado_proporcao_inicial,recuperado_p_saida,recuperados
-eclesiasim_original,1,22.127354197708456,0.03263727489965504,53,2,0.09078848736962783,0.024594284891531766,0,904,79.1,30.63671789085084,8.969558363067868,False,False,False,False,False,0
-eclesiasim_original,2,21.040110667190177,0.035551301078625974,30,1,0.06962525201986386,0.020593119206736347,1,957,84.1,29.86965409755091,11.354068895290224,False,False,False,False,False,0
-eclesiasim_original,3,23.03146929290409,0.02911447525894157,54,5,0.10953431768292157,0.011418049969447506,0,904,79.3,27.90607202231984,7.507724363781257,False,False,False,False,True,1

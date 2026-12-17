@@ -1,0 +1,12 @@
+,O,P,S,PS,PSA
+T1_population_conservation,passed,passed,passed,passed,passed
+T2_one_sweep_per_step_call,FAILED,passed,FAILED,passed,passed
+T3_step_counter_equals_number_of_calls,FAILED,passed,FAILED,passed,passed
+T4_model_seed_reproduces_the_run,FAILED,FAILED,passed,passed,passed
+T5_no_forbidden_transition,passed,passed,passed,passed,passed
+T6_degenerate_beta_zero_no_conversion,passed,passed,passed,passed,passed
+T7_extreme_p_exit_zero_no_inactive,passed,passed,passed,passed,passed
+T8_extreme_no_initial_enthusiasts_nothing_changes,passed,passed,passed,passed,passed
+T9_initial_enthusiasm_lasts_tau_calls,FAILED,passed,FAILED,passed,passed
+T10_star_network_runs_and_conserves,passed,passed,passed,passed,passed
+tests_passed,6 of 10,9 of 10,7 of 10,10 of 10,10 of 10

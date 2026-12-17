@@ -1,52 +1,56 @@
 # EclesiaSim
 
-O EclesiaSim é um projeto que tem como objetivo unir Modelagem Baseada em Agentes (MBA) e Dinâmica de sistemas (DS) para analisar, de forma comparativa, crescimento e evasão em algumas congregaçoes nordestinas.
+EclesiaSim is a project that combines Agent-Based Modelling (ABM) and System Dynamics (SD) to analyse, in a comparative way, growth and dropout in some congregations of the Brazilian Northeast.
 
-## 🏗️ Arquitetura 
+## 🏗️ Architecture
 
-O projeto segue uma arquitetura modular, organizada em camadas de responsabilidade: Definição de Agentes, Ambiente de Simulação e Camada de Otimização (Calibração)
+The project follows a modular architecture, organized in layers of responsibility: Agent Definition, Simulation Environment and Optimization Layer (Calibration).
 
-## 🛠️ Tecnologias e Ferramentas
+## 🛠️ Technologies and Tools
 
 * **Python 3.13**
-* **Mesa**: Framework para Modelagem Baseada em Agentes.
-* **DEAP**: Framework para Algoritmos Genéticos (Calibração).
-* **Pandas**: Processamento e análise dos dados históricos.
-* **NetworkX (2.8.8)**: Modelagem de redes complexas e conexões entre agentes.
-* **Matplotlib (3.10.6) / Numpy (2.3.3)**: Suporte matemático e visualização.
+* **Mesa**: framework for Agent-Based Modelling.
+* **DEAP**: framework for Genetic Algorithms (Calibration).
+* **Pandas**: processing and analysis of the historical data.
+* **NetworkX (2.8.8)**: modelling of complex networks and connections between agents.
+* **Matplotlib (3.10.6) / Numpy (2.3.3)**: mathematical support and visualization.
 
-Para instalar as dependências, utilize o comando abaixo:
+To install the dependencies, use the command below:
 
 ```bash
      pip install -r requirements.txt
 ```
 
-## 📖 Documentação 
+## 📖 Documentation
 
-A documentacão detalhada de cada arquivo pode ser encontrada abaixo:
-* 👥 [**Agentes**](eclesiasim/docs/agentes.md)
-* ⚙️ [**Modelo**](eclesiasim/docs/modelo.md)
-* 🧬 [**Calibração**](eclesiasim/docs/calibracao.md)
+The detailed documentation of each file can be found below:
+* 👥 [**Agents**](eclesiasim/docs/agents.md)
+* ⚙️ [**Model**](eclesiasim/docs/model.md)
+* 🧬 [**Calibration**](eclesiasim/docs/calibration.md)
 
-## 💻 Como Executar
-Para executar uma bateria de testes e calibração, rode o comando:
+## 💻 How to Run
+To run a batch of tests and calibration, run the command:
 
 ---
-    python calibracao.py
+    python ga_calibration.py
 
-## Testes de verificação
+## Verification tests
 
-Os dez testes de verificação estão em `tests/`.
+The ten verification tests are in `tests/`.
 
 ```bash
 pip install pytest
 python -m pytest tests
 ```
 
-## Experimentos
+## Experiments
 
-Os programas, as correções e os dados das simulações estão em [`experimentos/`](experimentos/README.md). A versão original do código, anterior às correções, está na marca `versao-original`.
+The programs, the corrections and the simulation data are in [`experiments/`](experiments/README.md). The same checks applied to three public simulators are in [`other-simulators/`](other-simulators/README.md). The original version of the code, before the corrections, is at the tag `original-version`.
 
-## Licença
+## Names in English
 
-Código e dados sob a licença MIT. Ver [`LICENSE`](LICENSE).
+The repository was translated from Portuguese to English. [`RENAMES.md`](RENAMES.md) lists every old name and its new name: folders and files, model parameters and states, tests, command-line arguments, CSV columns, JSON keys and the tag. The tag `versao-original` is kept and points to the same commit as `original-version`. The scripts in [`tools/`](tools/) made the mechanical part of the translation and check that no stored number changed.
+
+## License
+
+Code and data under the MIT license. See [`LICENSE`](LICENSE).

@@ -1,0 +1,70 @@
+{
+  "label": "S",
+  "python": "3.13.12",
+  "sweeps_first_5_calls": [
+    2.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "model.steps_after_5_calls": 6,
+  "tests": {
+    "T1_population_conservation": {
+      "passed": true,
+      "detail": "minimum sum 1000, maximum 1000"
+    },
+    "T2_one_sweep_per_step_call": {
+      "passed": false,
+      "detail": "sweeps in the first 5 calls: [2.0, 1.0, 1.0, 1.0, 1.0]"
+    },
+    "T3_step_counter_equals_number_of_calls": {
+      "passed": false,
+      "detail": "model.steps = 6 after 5 calls"
+    },
+    "T4_model_seed_reproduces_the_run": {
+      "passed": true,
+      "detail": "differing points in the disciple series: 0 of 120"
+    },
+    "T5_no_forbidden_transition": {
+      "passed": true,
+      "detail": {
+        "DISCIPLE->INACTIVE": 246,
+        "ENTHUSIAST->DISCIPLE": 370,
+        "ENTHUSIAST->INACTIVE": 60,
+        "NON_BELIEVER->ENTHUSIAST": 376,
+        "NON_BELIEVER->INACTIVE": 3
+      }
+    },
+    "T6_degenerate_beta_zero_no_conversion": {
+      "passed": true,
+      "detail": "non-believers: from 946 to 946"
+    },
+    "T7_extreme_p_exit_zero_no_inactive": {
+      "passed": true,
+      "detail": "maximum inactive: 0"
+    },
+    "T8_extreme_no_initial_enthusiasts_nothing_changes": {
+      "passed": true,
+      "detail": "minimum non-believers: 1000"
+    },
+    "T9_initial_enthusiasm_lasts_tau_calls": {
+      "passed": false,
+      "detail": "tau = 12. The initial enthusiasts become disciples at collection 11"
+    },
+    "T10_star_network_runs_and_conserves": {
+      "passed": true,
+      "detail": "sum of states equal to 1000 in all collections"
+    }
+  },
+  "tests_passed": 7,
+  "tests_total": 10,
+  "trace_enthusiasm_duration_of_converts_(collections: agents)": {
+    "10": 157,
+    "11": 6899,
+    "12": 7284
+  },
+  "trace_non_believer_to_inactive_transitions_between_collections": 71,
+  "trace_observed_transitions_total": 32777,
+  "total_time_s": 56.9
+}

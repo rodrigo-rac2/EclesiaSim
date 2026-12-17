@@ -30,7 +30,9 @@ for i in range(5):
 agents.CongregantAgent.step = orig
 out["sweeps_per_step_call_(5_first_calls)"] = sweeps
 out["model.steps_after_5_calls"] = m.steps
-out["simulator.time_after_5_calls"] = m.schedule.time
+# The original version keeps a Mesa simulator in m.schedule. The corrected version has none, so the value is null.
+simulator = getattr(m, "schedule", None)
+out["simulator.time_after_5_calls"] = simulator.time if simulator is not None else None
 
 # 2. Conservation and network degree
 df, m = run(mod, 1)

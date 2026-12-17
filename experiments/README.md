@@ -44,6 +44,19 @@ python 03_calibration.py  --code $COD --output $OUT --target synthetic --base-su
 python 04_noise_floor.py  --code $COD --base-summary $OUT/01_base_summary_by_step.csv --output $OUT/04_noise_floor.json
 ```
 
+`00_verification.py` also runs on the corrected version, with `--code` pointing at the folder `eclesiasim` of this repository. The output goes to a file of its own, so that the stored result of the original version is kept.
+
+```bash
+python 00_verification.py --code ../../eclesiasim --output /tmp/00_verification_corrected.json
+```
+
+| Key of the output | Original version | Corrected version |
+|---|---|---|
+| `sweeps_per_step_call_(5_first_calls)` | 2, 1, 1, 1, 1 | 1, 1, 1, 1, 1 |
+| `model.steps_after_5_calls` | 6 | 5 |
+| `simulator.time_after_5_calls` | 1 | `null` (the corrected model has no simulator) |
+| `model_seed_alone_reproduces` | `false` | `true` |
+
 The comparison between the variants of the code is in `verification/`.
 
 ```bash

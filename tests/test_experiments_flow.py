@@ -4,6 +4,7 @@ The programs of experiments/scripts run as in the README, each in its own proces
 a short reference run (two seeds instead of thirty), then the calibration target built
 from it and the fitness of the true parameters against that target.
 """
+import json
 import os
 import random
 
@@ -114,10 +115,26 @@ def test_fitness_against_the_target_of_the_base_run_prefers_the_true_parameters(
     assert true_fitness == pytest.approx(expected, rel=1e-12)
 
 
-@pytest.mark.xfail(strict=True, reason="00_verification.py reads m.schedule.time, an attribute that the correction of "
-                   "the duplicated step removed from the model. The program runs on the original version only and "
-                   "stops with AttributeError on the code of this repository.")
 def test_verification_program_runs_on_the_code_of_this_repository(tmp_path):
     done = run_script(os.path.join(SCRIPTS, "00_verification.py"), "--code", CODE,
                       "--output", tmp_path / "00_verification.json", check=False)
     assert done.returncode == 0, done.stderr[-500:]
+
+
+def test_verification_program_reports_the_corrected_model_from_start_to_end(tmp_path):
+    # The program runs as in the README and its output file is read back. The corrected model makes
+    # one sweep per call, has no simulator and repeats with the model seed alone.
+    output = tmp_path / "00_verification.json"
+    done = run_script(os.path.join(SCRIPTS, "00_verification.py"), "--code", CODE, "--output", output)
+    with open(output) as f:
+        report = json.load(f)
+    assert json.loads(done.stdout) == report
+    assert report["sweeps_per_step_call_(5_first_calls)"] == [1.0] * 5
+    assert report["model.steps_after_5_calls"] == 5
+    assert report["simulator.time_after_5_calls"] is None
+    assert report["population_conservation"] is True
+    assert report["series_rows"] == 120
+    assert report["default_network"]["degree_mean"] == 4.0
+    assert report["same_global_and_model_seed_reproduces"] is True
+    assert report["model_seed_alone_reproduces"] is True
+    assert report["mean_time_per_simulation_s"] > 0

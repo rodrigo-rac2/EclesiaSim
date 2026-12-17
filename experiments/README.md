@@ -44,6 +44,27 @@ python 03_calibration.py  --code $COD --output $OUT --target synthetic --base-su
 python 04_noise_floor.py  --code $COD --base-summary $OUT/01_base_summary_by_step.csv --output $OUT/04_noise_floor.json
 ```
 
+## Results of the corrected version
+
+The folder `results-corrected/` holds the same experiments on the corrected version (commit `36cedb1`, the code of `main` before the test suite was extended). The reference run, the sensitivity analysis and the parameter recovery reported in the paper come from these files. The folder `results/` keeps the outputs of the original version, which the paper uses to measure the effect of the two defects.
+
+```bash
+cd experiments/scripts
+COD=../../eclesiasim
+OUT=../results-corrected
+python 01_base.py         --code $COD --output $OUT
+python 02_sensitivity.py  --code $COD --output $OUT
+python 03_calibration.py  --code $COD --output $OUT --target linear
+python 03_calibration.py  --code $COD --output $OUT --target synthetic --base-summary $OUT/01_base_summary_by_step.csv
+python 04_noise_floor.py  --code $COD --base-summary $OUT/01_base_summary_by_step.csv --output $OUT/04_noise_floor.json
+```
+
+| Indicator, 30 seeds | Original version | Corrected version |
+|---|---|---|
+| Mean peak of active members | 311.8 | 301.6 |
+| Active members at step 119 | 159.0 | 157.2 |
+| `tau` found by the calibration (true value 12) | 30 to 54 | 31 to 35 |
+
 `00_verification.py` also runs on the corrected version, with `--code` pointing at the folder `eclesiasim` of this repository. The output goes to a file of its own, so that the stored result of the original version is kept.
 
 ```bash
